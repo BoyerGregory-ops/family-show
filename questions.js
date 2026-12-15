@@ -90,3 +90,39 @@ music('Frère Jacques','Panie Janie',[60,62,64,60,60,62,64,60,64,65,67,0,64,65,6
 // Prix de référence fictifs, annoncés comme tels, sans prétention de prix de marché.
 function price(fr,pl,value){BANK.push({type:'price',cat:'price',fr:'Prix fictif du jeu : '+fr,pl:'Umowna cena w grze: '+pl,value,unit:'€',opts:[]})}
 price('Un vélo de ville neuf, sans assistance électrique.','Nowy rower miejski, bez wspomagania elektrycznego.',299);price('Une machine à café à capsules.','Ekspres do kawy na kapsułki.',79);price('Un aspirateur robot entrée de gamme.','Podstawowy robot odkurzający.',199);price('Une télévision 55 pouces, entrée de gamme.','Podstawowy telewizor 55 cali.',399);price('Un grille-pain deux tranches.','Toster na dwie kromki.',29);price('Une valise cabine à roulettes.','Walizka kabinowa na kółkach.',59);price('Un fauteuil de bureau réglable.','Regulowane krzesło biurowe.',129);price('Une paire de jumelles de randonnée.','Lornetka turystyczna.',49);
+
+;{
+const remove=/Quel organe pompe|Combien de pattes a une araignée|De quelle couleur est Shrek|Quel animal est Simba|Quel animal est Dumbo|Quel est le prénom du célèbre sorcier|Quel est le nom du bonhomme de neige|Quel objet est en train de décoller|Quel animal reconnais-tu|Quelle boisson se cache|Un carré possède quatre angles droits|Le Nil traverse Paris|Une journée civile ordinaire|Combien de mètres dans un kilomètre|Combien de kilogrammes dans une tonne|Combien de mois dans 7 ans|Combien de lettres dans l.alphabet|Quand a lieu le réveillon de Noël|Quel sport est associé au Tour de France|Le sang humain contient des globules rouges/;
+for(let i=BANK.length-1;i>=0;i--)if(remove.test(BANK[i].fr))BANK.splice(i,1);
+const easy=/capitale de l.Italie|planète rouge|grand océan|pyramides de Gizeh|Tour de France|Dancing Queen|roi de la pop|symbole olympique|dauphins sont|lumière voyage|Harry Potter|nom de notre galaxie|guacamole|Renne|renne|Star Wars|Dark Vador|Jack Sparrow|Toy Story|Mario|Tetris|premier iPhone|piano|football aligne|année bissextile/;
+const hard=/gaz est le plus abondant|Wimbledon|Machu Picchu|Scrooge|pingouin torda|Vénus est plus chaude|Big Ben|symbole du sodium|métal est liquide|Saint-Nicolas|Tchaïkovski|Rovaniemi|mont Fuji|capitale de l.Australie|symbole chimique de l.or|plus petit nombre premier/;
+for(const item of BANK)item.level=hard.test(item.fr)?'hard':easy.test(item.fr)?'easy':'medium';
+function add(level,type,cat,lines){let start=BANK.length;batch(type,cat,lines);for(let i=start;i<BANK.length;i++)BANK[i].level=level;}
+add('easy','quiz','general',`Quelle ville abrite la Sagrada Família ?|W którym mieście znajduje się Sagrada Família?|Barcelone~Barcelona|Madrid~Madryt|Séville~Sewilla|Valence~Walencja
+Quel pays a pour capitale Lisbonne ?|Którego kraju stolicą jest Lizbona?|Portugal~Portugalia|Espagne~Hiszpania|Italie~Włochy|Grèce~Grecja
+Quel aliment est à la base du houmous ?|Co jest głównym składnikiem hummusu?|Pois chiches~Ciecierzyca|Lentilles~Soczewica|Haricots rouges~Czerwona fasola|Petits pois~Groszek
+Quel pays est surnommé le pays du Soleil-Levant ?|Który kraj nazywany jest Krajem Wschodzącego Słońca?|Japon~Japonia|Chine~Chiny|Corée du Sud~Korea Południowa|Thaïlande~Tajlandia
+Quel astre provoque principalement les marées terrestres ?|Które ciało niebieskie głównie wywołuje pływy na Ziemi?|La Lune~Księżyc|Mars~Mars|Vénus~Wenus|Jupiter~Jowisz`);
+add('medium','quiz','general',`Quel détroit sépare l'Europe de l'Afrique au niveau de l'Espagne ?|Jaka cieśnina oddziela Europę od Afryki w pobliżu Hiszpanii?|Gibraltar~Gibraltarska|Bosphore~Bosfor|Béring~Beringa|Ormuz~Ormuz
+Quel est le nom du processus par lequel une plante utilise la lumière pour produire des sucres ?|Jak nazywa się proces, w którym rośliny wykorzystują światło do wytwarzania cukrów?|Photosynthèse~Fotosynteza|Fermentation~Fermentacja|Condensation~Kondensacja|Évaporation~Parowanie
+Quel pays possède la ville de Dubrovnik ?|W którym kraju leży Dubrownik?|Croatie~Chorwacja|Slovénie~Słowenia|Monténégro~Czarnogóra|Albanie~Albania
+Qui a écrit Le Petit Prince ?|Kto napisał Małego Księcia?|Antoine de Saint-Exupéry~Antoine de Saint-Exupéry|Jules Verne~Jules Verne|Victor Hugo~Victor Hugo|Albert Camus~Albert Camus
+Quel pays a remporté la Coupe du monde masculine de football en 2010 ?|Który kraj wygrał mistrzostwa świata w piłce nożnej mężczyzn w 2010 roku?|Espagne~Hiszpania|Pays-Bas~Holandia|Allemagne~Niemcy|Italie~Włochy
+Quelle planète possède le jour sidéral le plus court du système solaire ?|Która planeta ma najkrótszą dobę gwiazdową w Układzie Słonecznym?|Jupiter~Jowisz|Saturne~Saturn|Mars~Mars|Mercure~Merkury
+Quel cinéaste a réalisé Les Dents de la mer ?|Kto wyreżyserował Szczęki?|Steven Spielberg~Steven Spielberg|James Cameron~James Cameron|Ridley Scott~Ridley Scott|George Lucas~George Lucas
+Quel instrument est associé à Louis Armstrong ?|Z jakim instrumentem kojarzy się Louis Armstrong?|Trompette~Trąbka|Saxophone~Saksofon|Clarinette~Klarnet|Trombone~Puzon
+Quel compositeur a écrit Les Quatre Saisons ?|Kto skomponował Cztery pory roku?|Vivaldi~Vivaldi|Mozart~Mozart|Bach~Bach|Chopin~Chopin
+Quel pays a pour capitale Ljubljana ?|Którego kraju stolicą jest Lublana?|Slovénie~Słowenia|Slovaquie~Słowacja|Croatie~Chorwacja|Autriche~Austria`);
+add('hard','quiz','general',`Quel élément chimique a pour symbole W ?|Który pierwiastek chemiczny ma symbol W?|Tungstène~Wolfram|Titane~Tytan|Vanadium~Wanad|Étain~Cyna
+Quel pays a le lac Baïkal sur son territoire ?|W którym kraju znajduje się jezioro Bajkał?|Russie~Rosja|Mongolie~Mongolia|Kazakhstan~Kazachstan|Chine~Chiny
+En quelle année le Concorde a-t-il effectué son premier vol ?|W którym roku Concorde odbył pierwszy lot?|1969~1969|1965~1965|1973~1973|1976~1976
+Quel est le plus long os du corps humain ?|Która kość jest najdłuższa w ciele człowieka?|Fémur~Kość udowa|Tibia~Kość piszczelowa|Humérus~Kość ramienna|Radius~Kość promieniowa
+Quel écrivain a créé le détective Hercule Poirot ?|Kto stworzył postać detektywa Herkulesa Poirot?|Agatha Christie~Agatha Christie|Arthur Conan Doyle~Arthur Conan Doyle|Georges Simenon~Georges Simenon|Edgar Allan Poe~Edgar Allan Poe
+Quel nombre est la racine carrée de 169 ?|Jaki jest pierwiastek kwadratowy z 169?|13~13|11~11|14~14|17~17
+Quelle est la capitale de la Nouvelle-Zélande ?|Jaka jest stolica Nowej Zelandii?|Wellington~Wellington|Auckland~Auckland|Christchurch~Christchurch|Queenstown~Queenstown
+Quel savant a formulé les lois du mouvement des planètes au début du XVIIe siècle ?|Który uczony sformułował prawa ruchu planet na początku XVII wieku?|Johannes Kepler~Johannes Kepler|Galilée~Galileusz|Isaac Newton~Isaac Newton|Nicolas Copernic~Mikołaj Kopernik
+Quel artiste a peint Guernica ?|Kto namalował Guernikę?|Pablo Picasso~Pablo Picasso|Salvador Dalí~Salvador Dalí|Joan Miró~Joan Miró|Francisco Goya~Francisco Goya
+Quelle unité mesure la résistance électrique ?|Jaka jednostka mierzy opór elektryczny?|Ohm~Om|Volt~Wolt|Ampère~Amper|Watt~Wat
+Dans quel pays se trouve la ville de Samarcande ?|W którym kraju znajduje się Samarkanda?|Ouzbékistan~Uzbekistan|Tadjikistan~Tadżykistan|Kirghizistan~Kirgistan|Turkménistan~Turkmenistan
+Quel détroit sépare l'Asie de l'Amérique du Nord ?|Jaka cieśnina oddziela Azję od Ameryki Północnej?|Béring~Beringa|Malacca~Malakka|Gibraltar~Gibraltarska|Magellan~Magellana`);
+}
