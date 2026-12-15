@@ -1,0 +1,23 @@
+FAMILY SHOW V3.2 — MODE AUTOMATIQUE — FR / PL
+138 questions et épreuves intégrées, jusqu'à 30 joueurs (+ écran du jeu).
+
+NETLIFY
+1. Décompresser le ZIP dans un dossier, garder tous les fichiers ensemble.
+2. Déposer le dossier sur https://app.netlify.com/drop. Récupérer le lien HTTPS.
+3. Ouvrir le lien sur un ordinateur relié à la TV (HDMI ou partage d'écran). Créer une partie.
+4. Sur chaque smartphone, y compris celui de la personne qui a créé la salle, scanner le QR code ou ouvrir le lien d'invitation. Choisir Français ou Polski, taper son prénom puis Jouer.
+5. Attendre les joueurs. Choisir Grand show, 30 questions et 45 ou 60 secondes. Facultatif : importer au moins 4 fichiers audio autorisés (nommés Artiste - Titre.mp3) pour enrichir les blind tests. Laisser la voix du présentateur activée ou non. Lancer la partie une fois.
+6. Le jeu enchaîne automatiquement : 7 secondes de préparation, réponses, correction et classement, 15 à 21 secondes d’interlude avec humour (9 secondes sans humour), question suivante et podium final. Aucun arbitrage humain. Pause facultative entre les questions. Le PC n'est qu'un écran et un serveur de partie : personne n'a besoin de rester devant lui.
+7. Garder la page TV ouverte et l'appareil éveillé, avec son activé. Internet et service PeerJS Cloud nécessaires. Le QR code nécessite une bibliothèque externe. Si le QR ne s'affiche pas, utiliser le lien et le code. Certaines configurations réseau bloquent WebRTC : essayer avant la soirée. La version Wi-Fi local évite la dépendance PeerJS. Les salles ne persistent pas après fermeture ; ne pas actualiser les pages en cours de jeu.
+
+WI-FI LOCAL (alternative)
+Un ordinateur avec Python 3 (pas de dépendance externe). Décompresser le ZIP Wi-Fi. Double-cliquer sur DEMARRER-WINDOWS.bat si Python est installé, sinon lancer py serveur.py (Windows) ou python3 serveur.py (Mac/Linux) dans le dossier. Autoriser le pare-feu réseau privé si demandé. Ouvrir l'adresse HTTP affichée sur l'écran et les téléphones. Tous doivent être sur le même Wi-Fi, pas un réseau invité isolant les appareils. Garder le serveur allumé. Le code et l'adresse fonctionnent sans Internet; le QR code dépend d'Internet. Ne pas exposer le port sur Internet.
+
+RÈGLES ET LIMITES
+QCM, vrai/faux, photos, blind test : premier message correct reçu par l'écran de jeu = 100 points, une tentative par personne. Duel : deux joueurs choisis automatiquement selon leurs participations, 150 points au premier correct. Juste chiffre : plus proche. Juste prix : plus proche sans dépasser ; les huit prix intégrés sont fictifs, explicitement annoncés comme tels, pas des relevés de magasins. Égalité numérique départagée par ordre de réception. La latence réseau peut influencer un duel serré. Blind test automatique : dix mélodies synthétisées du domaine public + fichiers audio personnels facultatifs. Les morceaux importés restent sur l'écran TV, les titres sont générés depuis les noms de fichier (au moins quatre titres distincts), extraits jusqu'à 14 secondes, selon compatibilité du navigateur. Aucun morceau Spotify intégré. La voix du présentateur est en français et dépend des voix installées ; les textes joueurs sont bilingues. Traductions non relues par un locuteur natif.
+Photos reprises de V2 : NASA (Eileen Collins, Hubble), SpaceX (lancement DSCOVR, domaine public), Stefan van der Walt (chat CC0 et horloge domaine public), Rachel Michetti (café CC0), Lav Varshney (appareil photo CC0). Images des exemples scikit-image, parfois recadrées.
+TESTS V3.2 : syntaxe JavaScript et simulation automatisée de passage préparation/réponse/correction/question suivante/podium, pause/reprise et arbitrage QCM/juste prix. La connexion réelle multi-appareils, le son réel des fichiers importés et le déploiement public restent à vérifier.
+
+VERSION 30 JOUEURS : limite relevée à 30 téléphones plus un écran. Classement en colonnes sur grand écran. Serveur local : diffusion groupée des états de partie. La limite est un plafond logiciel, pas une garantie de capacité réseau.
+
+V3.2 : commentaires bilingues du présentateur, répliques personnalisées, séries de victoires et de mauvaises réponses effectivement envoyées, retours gagnants, blagues et proverbes maison toutes les quatre manches. Les commentaires sur les erreurs individuelles sont privés, les victoires et les blagues collectives sont affichées et lues en français sur la TV. Les absences de réponse et les estimations non gagnantes ne comptent pas comme des erreurs. Case Humour désactivable avant le lancement. Tests unitaires JS réussis : séries, retour, absence de réponse, duel, estimation, confidentialité des commentaires et désactivation. Pas de test physique à 25 téléphones.
