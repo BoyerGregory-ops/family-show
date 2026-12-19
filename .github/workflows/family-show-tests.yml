@@ -1,0 +1,31 @@
+name: Family Show candidate QA
+on:
+  push:
+    branches: ['release/v4.8-candidate']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validate syntax
+        run: |
+          for f in *.js; do node --check "$f"; done
+      - name: Simulate 25 players and escape scenarios
+        run: node test-mission-node.cjs
+      - name: Install pinned browser test runner
+        run: |
+          npm install --prefix "$RUNNER_TEMP/family-show-qa" --ignore-scripts --no-audit --no-fund playwright@1.62.1
+          "$RUNNER_TEMP/family-show-qa/node_modules/.bin/playwright" install --with-deps chromium
+      - name: Test full DOM using Chromium
+        env:
+          NODE_PATH: ${{ runner.temp }}/family-show-qa/node_modules
+        run: |
+          python3 -m http.server 8765 --bind 127.0.0.1 > /tmp/family-qa-http.log 2>&1 &
+          http_pid=$!
+          trap 'kill "$http_pid" 2>/dev/null || true' EXIT
+          for i in {1..20}; do curl --fail --silent http://127.0.0.1:8765/ >/dev/null && break; sleep 1; done
+          node test-mission.cjs

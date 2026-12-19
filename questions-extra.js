@@ -103,3 +103,24 @@ estimate('En quelle année a eu lieu le premier vol motorisé contrôlé des fr�
 estimate('Combien de kilomètres mesure la circonférence équatoriale de la Terre, environ ?','Ile kilometrów wynosi w przybliżeniu obwód Ziemi na równiku?',40075,'km');
 estimate('Combien de joueurs sont sur le terrain en début de match de rugby à XV, deux équipes réunies ?','Ilu zawodników obu drużyn jest na boisku na początku meczu rugby union?',30);
 }
+
+
+// Family Show 4.8: additional family-friendly questions, paired FR/PL.
+add('easy','quiz','general',`Combien de faces possède un cube ?|Ile ścian ma sześcian?|6~6|4~4|8~8|12~12
+Quel animal possède une trompe ?|Które zwierzę ma trąbę?|Éléphant~Słoń|Girafe~Żyrafa|Zèbre~Zebra|Tigre~Tygrys
+Quel mois suit septembre ?|Który miesiąc następuje po wrześniu?|Octobre~Październik|Août~Sierpień|Novembre~Listopad|Décembre~Grudzień
+Combien de minutes dure un quart d’heure ?|Ile minut trwa kwadrans?|15~15|20~20|25~25|30~30
+Quel est le contraire de vertical ?|Co jest przeciwieństwem pionu?|Horizontal~Poziomy|Diagonal~Ukośny|Circulaire~Okrągły|Pointu~Spiczasty
+Quel instrument utilise un archet ?|Na którym instrumencie gra się smyczkiem?|Violon~Skrzypce|Trompette~Trąbka|Flûte~Flet|Tambour~Bęben`);
+add('medium','quiz','general',`Quel est le résultat de 12 × 12 ?|Ile wynosi 12 × 12?|144~144|124~124|132~132|156~156
+Quel gaz les plantes absorbent-elles principalement pour la photosynthèse ?|Jaki gaz rośliny pochłaniają głównie podczas fotosyntezy?|Dioxyde de carbone~Dwutlenek węgla|Hélium~Hel|Hydrogène~Wodór|Azote~Azot
+Dans quel pays se trouve Cracovie ?|W którym kraju leży Kraków?|Pologne~Polska|Tchéquie~Czechy|Slovaquie~Słowacja|Autriche~Austria
+Quelle figure a quatre côtés égaux et quatre angles droits ?|Jaka figura ma cztery równe boki i cztery kąty proste?|Carré~Kwadrat|Triangle~Trójkąt|Trapèze~Trapez|Cercle~Koło
+Combien y a-t-il de secondes dans cinq minutes ?|Ile sekund ma pięć minut?|300~300|250~250|500~500|150~150
+Quelle planète est la plus proche du Soleil ?|Która planeta leży najbliżej Słońca?|Mercure~Merkury|Vénus~Wenus|Terre~Ziemia|Mars~Mars`);
+add('hard','quiz','general',`Quel est le plus petit nombre à trois chiffres divisible par 9 ?|Jaka jest najmniejsza trzycyfrowa liczba podzielna przez 9?|108~108|102~102|105~105|109~109
+Quel est le symbole chimique du tungstène ?|Jaki jest symbol chemiczny wolframu?|W~W|T~T|Tu~Tu|Ta~Ta
+Quel polygone possède douze côtés ?|Jak nazywa się wielokąt o dwunastu bokach?|Dodécagone~Dwunastokąt|Décagone~Dziesięciokąt|Octogone~Ośmiokąt|Hexagone~Sześciokąt
+Quel nombre binaire représente le nombre décimal 5 ?|Który zapis binarny oznacza liczbę dziesiętną 5?|101~101|110~110|100~100|111~111
+Quel est le nombre de demi-tons dans une octave chromatique ?|Ile półtonów jest w oktawie chromatycznej?|12~12|8~8|6~6|10~10
+Quelle unité mesure la résistance électrique ?|Jaka jednostka mierzy opór elektryczny?|Ohm~Om|Volt~Wolt|Ampère~Amper|Watt~Wat`);
