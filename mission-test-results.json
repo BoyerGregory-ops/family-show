@@ -1,0 +1,15 @@
+{
+  "completed": [
+    "tf",
+    "photo",
+    "music",
+    "duel",
+    "estimate",
+    "price"
+  ],
+  "simulatedPlayers": 25,
+  "messages": 22102,
+  "runs": 18,
+  "stages": 276,
+  "wallClockMs": 140
+}
