@@ -1,5 +1,5 @@
-const CACHE='family-show-v48';
-const CORE=['./','./index.html','./family-icon.svg','./manifest.webmanifest','./show.css?v=44','./cinema.css?v=44','./spotlight.css?v=44','./mission.css?v=48','./questions.js?v=44','./questions-extra.js?v=44','./humour.js','./cinema.js?v=44','./show.js?v=48','./rhythm.js?v=48','./spotlight.js?v=44','./game.js?v=48','./mission.js?v=48'];
+const CACHE='family-show-v481';
+const CORE=['./','./index.html','./family-icon.svg','./manifest.webmanifest','./show.css?v=44','./cinema.css?v=44','./spotlight.css?v=44','./mission.css?v=48','./questions.js?v=44','./questions-extra.js?v=44','./humour.js','./cinema.js?v=44','./show.js?v=48','./rhythm.js?v=48','./spotlight.js?v=44','./game.js?v=481','./relay.js?v=481','./mission.js?v=48'];
 self.addEventListener('install',event=>event.waitUntil(caches.open(CACHE).then(c=>c.addAll(CORE))));
 self.addEventListener('activate',event=>event.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k.startsWith('family-show-')&&k!==CACHE).map(k=>caches.delete(k))))));
 self.addEventListener('fetch',event=>{let r=event.request,u=new URL(r.url);if(r.method!=='GET'||u.origin!==location.origin||u.pathname.includes('/api/'))return;let root=new URL('./',self.registration.scope);let candidate=r.mode==='navigate'?root.href:r.url;if(r.mode!=='navigate'&&!CORE.some(x=>new URL(x,root).href===candidate))return;event.respondWith(fetch(r).catch(async()=>await caches.match(candidate)||Response.error()))});
