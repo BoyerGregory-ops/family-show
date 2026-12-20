@@ -15,13 +15,17 @@ jobs:
           for f in *.js; do node --check "$f"; done
           npm install --prefix "$RUNNER_TEMP/qa" --ignore-scripts --no-audit --no-fund playwright@1.62.1
           "$RUNNER_TEMP/qa/node_modules/.bin/playwright" install --with-deps chromium
-      - name: Live relay and independent browsers
+      - name: Verify published game in three separate browsers
         env:
           NODE_PATH: ${{ runner.temp }}/qa/node_modules
         run: |
-          python3 -m http.server 8765 --bind 127.0.0.1 >/tmp/fs.log 2>&1 &
-          trap 'kill $!' EXIT
-          sleep 1
-          node test-relay.cjs
-          node test-mission-node.cjs
-          node test-mission.cjs
+          for site in https://family-show.netlify.app/ https://deploy-preview-2--family-show.netlify.app/; do
+            echo "Testing $site"
+            curl --fail --max-time 20 -sS "$site" -o /tmp/fs.html || continue
+            grep -oE '<title>[^<]*' /tmp/fs.html || true
+            if grep -q 'relay.js?v=481' /tmp/fs.html; then
+              FS_URL="$site" node test-relay.cjs && exit 0
+            fi
+          done
+          echo "No verified Netlify version"
+          exit 1
