@@ -1,0 +1,27 @@
+name: Family Show relay QA
+on:
+  push:
+    branches: ['fix/relay-481']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          for f in *.js; do node --check "$f"; done
+          npm install --prefix "$RUNNER_TEMP/qa" --ignore-scripts --no-audit --no-fund playwright@1.62.1
+          "$RUNNER_TEMP/qa/node_modules/.bin/playwright" install --with-deps chromium
+      - name: Live relay and independent browsers
+        env:
+          NODE_PATH: ${{ runner.temp }}/qa/node_modules
+        run: |
+          python3 -m http.server 8765 --bind 127.0.0.1 >/tmp/fs.log 2>&1 &
+          trap 'kill $!' EXIT
+          sleep 1
+          node test-relay.cjs
+          node test-mission-node.cjs
+          node test-mission.cjs
