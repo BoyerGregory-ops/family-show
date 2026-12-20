@@ -22,6 +22,7 @@ jobs:
           python3 -m http.server 8765 --bind 127.0.0.1 >/tmp/fs.log 2>&1 &
           trap 'kill $!' EXIT
           sleep 1
+          if [ "$GITHUB_REF_NAME" = "fix/audio-482" ]; then export FS_URL=https://deploy-preview-3--family-show.netlify.app/; fi
           node test-audio.cjs
           MOBILE=1 node test-audio.cjs
           node test-mission-node.cjs
