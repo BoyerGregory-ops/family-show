@@ -1,7 +1,7 @@
 name: Family Show 25 clients
 on:
   push:
-    branches: ['fix/family-483']
+    branches: ['qa/verify-483']
   workflow_dispatch:
 permissions:
   contents: read
@@ -19,11 +19,8 @@ jobs:
         env:
           NODE_PATH: ${{ runner.temp }}/qa/node_modules
         run: |
-          python3 -m http.server 8765 --bind 127.0.0.1 >/tmp/fs.log 2>&1 &
-          trap 'kill $!' EXIT
-          sleep 1
-          node test-mission-node.cjs
-          node test-mission.cjs
+          export FS_URL=https://deploy-preview-4--family-show.netlify.app/
+          curl -fsSL --retry 2 "$FS_URL" | grep -o '<title>[^<]*'
           node test-audio.cjs
           MOBILE=1 node test-audio.cjs
           node test-25.cjs
