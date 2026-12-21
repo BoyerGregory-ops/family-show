@@ -87,7 +87,7 @@ const {chromium}=require('playwright');
  console.log('Blocked audio resumed by gesture, countdown started');
  await tv.waitForFunction(async()=>!!(await navigator.serviceWorker.getRegistration())?.active);
  await tv.reload();await tv.waitForFunction(()=>!!navigator.serviceWorker.controller);
- await tv.evaluate(async()=>{const reg=await navigator.serviceWorker.ready;await reg.update();if(!await caches.has('family-show-v483'))throw Error('cache missing')});
+ await tv.evaluate(async()=>{const reg=await navigator.serviceWorker.ready;await reg.update();if(!await caches.has('family-show-v483b'))throw Error('cache missing')});
  await tv.context().setOffline(true);await tv.reload();await tv.waitForSelector('[onclick="hostStart()"]');
  console.log('PWA active, update check and offline home passed');
  assert.deepEqual(errors,[]);

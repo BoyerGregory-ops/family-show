@@ -20,5 +20,5 @@ function rememberPlayed(q){if(demoMode||!q)return;playedKeys.add(questionKey(q))
 function playedCount(){return playedKeys.size;}
 function clearPlayed(){if(!confirm('Réinitialiser les questions déjà jouées sur cet appareil ?'))return;playedKeys.clear();try{localStorage.removeItem('family-played-v1')}catch{}}
 function buildDeck(mode,n,canDuel){const unique=[...new Map([...BANK,...customTracks].map(q=>[questionKey(q),q])).values()];const fresh=demoMode?unique:unique.filter(q=>!playedKeys.has(questionKey(q)));const first=deckFromPool(mode,n,canDuel,fresh);if(first.length>=n)return first;const used=new Set(first.map(questionKey));const rest=unique.filter(q=>!used.has(questionKey(q))&&!fresh.includes(q));return first.concat(deckFromPool(mode,n-first.length,canDuel,rest));}
-setInterval(()=>{if(role==='host'&&room?.phase==='open'&&!room.escape&&allAnswered())reveal()},500);
+function startRoundWatch(){setInterval(()=>{if(role==='host'&&room?.phase==='open'&&!room.escape&&allAnswered())reveal()},500);}
 

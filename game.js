@@ -315,6 +315,6 @@ async function cloudPrepareDeck(qs){
  }}catch(e){for(const u of cloudActiveUrls)URL.revokeObjectURL(u);cloudActiveUrls=[];throw e}
 }
 
-function initializeGame(){setInterval(tick,250);if(new URLSearchParams(location.search).has('join'))joinForm();else{home();musicReady=restoreMusicLibrary();cloudReady=cloudRestore();birthdayGreeting()}}
+function initializeGame(){startRoundWatch();setInterval(tick,250);if(new URLSearchParams(location.search).has('join'))joinForm();else{home();musicReady=restoreMusicLibrary();cloudReady=cloudRestore();birthdayGreeting()}}
 
 

@@ -24,6 +24,10 @@ jobs:
           sleep 1
           node test-mission-node.cjs
           node test-mission.cjs
+          if [ "$GITHUB_REF_NAME" = "fix/family-483" ]; then
+            export FS_URL=https://deploy-preview-4--family-show.netlify.app/
+            curl --fail --retry 3 -sSL "$FS_URL" | grep -o 'game.js?v=483b'
+          fi
           node test-audio.cjs
           MOBILE=1 node test-audio.cjs
           node test-25.cjs
