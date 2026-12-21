@@ -27,7 +27,8 @@ const {chromium}=require('playwright');
   ps.push(...batch);
   await Promise.all(batch.map(async(p,k)=>{
    const n=i+k;
-   await p.goto(n?invite:url);
+   const res=await p.goto(n?invite:url);
+   if(!res.ok()){console.log('Page status',res.status(),(await p.innerText('body')).slice(0,120));throw Error('HTTP '+res.status())}
    if(!n){await p.getByText('Rejoindre une partie',{exact:false}).first().click();await p.fill('#code',code)}
    await p.fill('#name','Test'+n);await p.click('[onclick="joinStart()"]');
    await p.waitForFunction(()=>view?.phase==='lobby');

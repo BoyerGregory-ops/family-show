@@ -19,4 +19,7 @@ jobs:
         env:
           NODE_PATH: ${{ runner.temp }}/qa/node_modules
         run: |
-          FS_URL=https://deploy-preview-3--family-show.netlify.app/ node test-25.cjs
+          python3 -m http.server 8765 --bind 127.0.0.1 >/tmp/fs.log 2>&1 &
+          trap 'kill $!' EXIT
+          sleep 1
+          node test-25.cjs
