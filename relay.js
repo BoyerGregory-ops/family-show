@@ -105,13 +105,13 @@ function relayOpen(name){
     joined=true;clearTimeout(r.limit);forcePlayerRender=true;
     resetClock();
     const ping=()=>{if(relay===r&&link?.open)send(target,{type:'clockPing',t:performance.now(),seq:stateSeq})};
-    setTimeout(ping,80);clockTimer=setInterval(ping,4500);
+    setTimeout(ping,80+Math.random()*800);clockTimer=setInterval(ping,6400+Math.random()*1400);
    }
    receive(m);
   }
  }
  channel.on('broadcast',{event:'fs'},({payload})=>receivePacket(payload));
- r.limit=setTimeout(()=>abort(tv?'Relais indisponible. Relance la création.':'TV introuvable. Scanne le QR code de la salle 4.8.1 ouverte sur la TV.'),18000);
+ r.limit=setTimeout(()=>abort(tv?'Relais indisponible. Relance la création.':'TV introuvable. Scanne le QR code de la salle ouverte sur la TV.'),18000);
  r.beat=setInterval(()=>{
   if(relay!==r||!r.connected)return;
   if(tv){

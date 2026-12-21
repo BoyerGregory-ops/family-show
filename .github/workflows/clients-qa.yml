@@ -22,4 +22,8 @@ jobs:
           python3 -m http.server 8765 --bind 127.0.0.1 >/tmp/fs.log 2>&1 &
           trap 'kill $!' EXIT
           sleep 1
+          node test-mission-node.cjs
+          node test-mission.cjs
+          node test-audio.cjs
+          MOBILE=1 node test-audio.cjs
           node test-25.cjs
