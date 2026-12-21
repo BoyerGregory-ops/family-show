@@ -1,0 +1,22 @@
+name: Family Show 25 clients
+on:
+  push:
+    branches: ['fix/family-483']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          for f in *.js; do node --check "$f"; done
+          npm install --prefix "$RUNNER_TEMP/qa" --ignore-scripts --no-audit --no-fund playwright@1.62.1 jsqr@1.4.0 pngjs@7.0.0
+          "$RUNNER_TEMP/qa/node_modules/.bin/playwright" install --with-deps chromium
+      - name: Live relay and independent browsers
+        env:
+          NODE_PATH: ${{ runner.temp }}/qa/node_modules
+        run: |
+          FS_URL=https://deploy-preview-3--family-show.netlify.app/ node test-25.cjs
