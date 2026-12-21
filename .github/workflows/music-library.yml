@@ -26,7 +26,7 @@ jobs:
           node test-mission.cjs
           if [ "$GITHUB_REF_NAME" = "fix/blind-test-484" ]; then
             export FS_URL=https://deploy-preview-5--family-show.netlify.app/
-            curl --fail --retry 3 -sSL "$FS_URL" | grep -o 'game.js?v=484'
+            curl --fail --retry 3 -sSL "$FS_URL" | grep -o 'game.js?v=484b'
           fi
           MOBILE=1 node test-audio.cjs
           node test-music-library.cjs

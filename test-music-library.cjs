@@ -55,8 +55,17 @@ const {chromium}=require('playwright');
  const {execFileSync}=require('node:child_process');
  const ffmpeg=require('@ffmpeg-installer/ffmpeg').path;
  const tracks=Array.from({length:10},(_,i)=>({name:'QA'+i+' - Song'+i+'.mp3',mimeType:'audio/mpeg',buffer:execFileSync(ffmpeg,['-loglevel','error','-f','lavfi','-i','sine=frequency='+(350+i*40)+':duration=2:sample_rate=16000','-b:a','32k','-f','mp3','pipe:1'])}));
- await tv.locator('input[type=file]').first().setInputFiles(tracks);
- await tv.waitForFunction(()=>libraryTracks.length===10);
+ // Mock only the signed-in catalogue and audio downloads. Real clients and relay.
+ const catalogue=Array.from({length:178},(_,i)=>({catalog_key:'sample-'+i,title:'Song '+i,artist:'Artist '+i,collection:i<50?'2000-2020':i<110?'Disney-Pixar':'Multigénérations',storage_path:i.toString(16).padStart(64,'0')+'.mp3',verified:true}));
+ let requests=0;
+ await tv.route('**/rest/v1/music_tracks?*',route=>route.fulfill({json:catalogue}));
+ await tv.route('**/storage/v1/object/authenticated/family-show-music/*',route=>route.fulfill({contentType:'audio/mpeg',body:tracks[requests++%10].buffer}));
+ await tv.evaluate(async()=>{cloudSession={access_token:'test-session',expires_at:Date.now()/1000+600};await cloudLoadCatalog()});
+ for(const [collection,count] of [['all',178],['2000-2020',50],['Disney-Pixar',60],['Multigénérations',68]]){
+  await tv.selectOption('#musiccollection',collection);
+  assert.equal(await tv.evaluate(()=>selectedMusicTracks().length),count);
+ }
+ console.log('Mock catalogue: 178, 50, 60 and 68 selections passed');
  await tv.selectOption('#mode','music');
  assert.equal(await tv.inputValue('#length'),'10');
  assert.equal(await tv.locator('#mode option[value="music"]').count(),1);
@@ -76,7 +85,8 @@ const {chromium}=require('playwright');
   console.log('MP3 signal + 2 answers, round',i);
  }
  await tv.waitForFunction(()=>room.phase==='end');
- assert.equal(keys.size,10);assert.deepEqual(errors,[]);
+ await Promise.all([a,b].map(p=>p.waitForFunction(()=>view?.phase==='end')));
+ assert.equal(keys.size,10);assert.equal(requests,10);assert.deepEqual(errors,[]);
  console.log('PASS 10 distinct MP3, no synthetic melody, both players at final');
  }finally{await browser.close()}
 })().catch(e=>{console.error(e);process.exit(1)});
