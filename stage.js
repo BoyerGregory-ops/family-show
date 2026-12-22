@@ -2,6 +2,7 @@ let lobbyStep=0;
 const stepNames=['Joueurs','Équipes','Jeu','Départ'];
 function syncMode(){
  const v=$('mode').value,mission=v==='escape';
+ $('priceInfo').hidden=v!=='price';
  $('escapeSettings').hidden=!mission;
  $('length').parentElement.hidden=mission;
  $('speed').parentElement.hidden=mission;

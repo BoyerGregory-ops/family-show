@@ -88,8 +88,8 @@ music('Frère Jacques','Panie Janie',[60,62,64,60,60,62,64,60,64,65,67,0,64,65,6
 // Duels use a separate copy of general quiz questions, two players only.
 
 // Prix de référence fictifs, annoncés comme tels, sans prétention de prix de marché.
-function price(fr,pl,value){BANK.push({type:'price',cat:'price',fr:'Prix fictif du jeu : '+fr,pl:'Umowna cena w grze: '+pl,value,unit:'€',opts:[]})}
-price('Un vélo de ville neuf, sans assistance électrique.','Nowy rower miejski, bez wspomagania elektrycznego.',299);price('Une machine à café à capsules.','Ekspres do kawy na kapsułki.',79);price('Un aspirateur robot entrée de gamme.','Podstawowy robot odkurzający.',199);price('Une télévision 55 pouces, entrée de gamme.','Podstawowy telewizor 55 cali.',399);price('Un grille-pain deux tranches.','Toster na dwie kromki.',29);price('Une valise cabine à roulettes.','Walizka kabinowa na kółkach.',59);price('Un fauteuil de bureau réglable.','Regulowane krzesło biurowe.',129);price('Une paire de jumelles de randonnée.','Lornetka turystyczna.',49);
+
+
 
 ;{
 const remove=/Quel organe pompe|Combien de pattes a une araignée|De quelle couleur est Shrek|Quel animal est Simba|Quel animal est Dumbo|Quel est le prénom du célèbre sorcier|Quel est le nom du bonhomme de neige|Quel objet est en train de décoller|Quel animal reconnais-tu|Quelle boisson se cache|Un carré possède quatre angles droits|Le Nil traverse Paris|Une journée civile ordinaire|Combien de mètres dans un kilomètre|Combien de kilogrammes dans une tonne|Combien de mois dans 7 ans|Combien de lettres dans l.alphabet|Quand a lieu le réveillon de Noël|Quel sport est associé au Tour de France|Le sang humain contient des globules rouges/;

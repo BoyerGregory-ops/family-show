@@ -94,7 +94,7 @@ function relayOpen(name){
    }else if(conn?.open){
     const p=players.get(conn.playerKey);
     if(!p||p.conn!==conn)return;
-    if(!p.online){p.online=true;publish()}
+    if(!p.online){p.online=true;restoreSeat(conn.playerKey);publish()}
     hostMessage(from,m,conn);
     if(m.type==='clockPing'&&m.seq<stateSeq)send(from,{type:'state',seq:stateSeq,state:stateFor(conn.playerKey)});
    }
@@ -107,7 +107,7 @@ function relayOpen(name){
     const ping=()=>{if(relay===r&&link?.open)send(target,{type:'clockPing',t:performance.now(),seq:stateSeq})};
     setTimeout(ping,80+Math.random()*800);clockTimer=setInterval(ping,6400+Math.random()*1400);
    }
-   receive(m);
+   r.publicTV=target;receive(m);
   }
  }
  channel.on('broadcast',{event:'fs'},({payload})=>receivePacket(payload));

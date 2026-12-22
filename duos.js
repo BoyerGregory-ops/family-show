@@ -1,0 +1,85 @@
+// Repères France, en centimes. https://fr.numbeo.com/co%C3%BBt-de-la-vie/pays/France
+// Les lots sont calculés au même tarif unitaire, hors promotions.
+{
+ const items=[
+ ['Lait · 1 L','Mleko · 1 l',139],
+ ['Pain blanc · 500 g','Biały chleb · 500 g',162],
+ ['Riz blanc · 1 kg','Biały ryż · 1 kg',217],
+ ['12 œufs','12 jajek',354],
+ ['Fromage local · 1 kg','Lokalny ser · 1 kg',1218],
+ ['Filets de poulet · 1 kg','Filety z kurczaka · 1 kg',1109],
+ ['Rôti de bœuf · 1 kg','Wołowina na pieczeń · 1 kg',2236],
+ ['Pommes · 1 kg','Jabłka · 1 kg',269],
+ ['Bananes · 1 kg','Banany · 1 kg',233],
+ ['Oranges · 1 kg','Pomarańcze · 1 kg',248],
+ ['Tomates · 1 kg','Pomidory · 1 kg',345],
+ ['Oignons · 1 kg','Cebula · 1 kg',274],
+ ['1 laitue','1 sałata',141],
+ ['Eau · 1,5 L','Woda · 1,5 l',62],
+ ['Cappuccino au café','Cappuccino w kawiarni',374],
+ ['Cola au restaurant · 33 cl','Cola w restauracji · 330 ml',320],
+ ['Eau au restaurant · 33 cl','Woda w restauracji · 330 ml',197],
+ ['Menu fast-food','Zestaw fast food',1200],
+ ['Repas au restaurant bon marché','Posiłek w taniej restauracji',1600],
+ ['Place de cinéma','Bilet do kina',1390],
+ ['Location d’un court de tennis · 1 h le week-end','Kort tenisowy · 1 godz. w weekend',1928],
+ ['Lait · 6 × 1 L','Mleko · 6 × 1 l',6*139],
+ ['24 œufs','24 jajka',2*354],
+ ['Filets de poulet · 500 g','Filety z kurczaka · 500 g',555],
+ ['Pommes · 2 kg','Jabłka · 2 kg',2*269],
+ ['Fromage local · 500 g','Lokalny ser · 500 g',609],
+ ['Eau · 6 × 1,5 L','Woda · 6 × 1,5 l',6*62]
+ ];
+ items.forEach(([a,b,x],i)=>items.slice(i+1).forEach(([c,d,y])=>{
+  const ratio=Math.max(x,y)/Math.min(x,y);
+  if(ratio<1.35||ratio>3.9||a.split(' · ')[0]===c.split(' · ')[0]||a.endsWith('œufs')&&c.endsWith('œufs'))return;
+  BANK.push({type:'quiz',cat:'price',level:'medium',historyKey:'prix|'+a+'|'+c,
+    opts:[[a,b],[c,d]],prices:[x,y],correct:+(y>x),fr:'Lequel coûte le plus cher ?',pl:'Co kosztuje więcej ?'});
+ }));
+}
+function priceRounds(deck){
+ let high=Math.random()<.5;
+ for(const q of deck)if(q.prices){
+  q.fr=high?'Lequel coûte le plus cher ?':'Lequel coûte le moins cher ?';
+  q.pl=high?'Co kosztuje więcej?':'Co kosztuje mniej?';
+  q.correct=Number(high?q.prices[1]>q.prices[0]:q.prices[1]<q.prices[0]);
+  high=!high;
+ }
+ return deck;
+}
+function euros(cents){return (cents/100).toFixed(2).replace('.',',')+' €'}
+function priceLabels(q){return q.opts.map((pair,i)=>pair.map(label=>label+' · '+euros(q.prices[i])))}
+
+// Only remember a room once the TV has acknowledged this player.
+const lastRoomKey='family-last-room-v1';
+function rememberSeat(s){
+ if(role!=='player'||s.me!==playerId||!s.players?.some(p=>p.id===playerId))return;
+ try{
+  const tv=relay?.publicTV||'';
+  localStorage.setItem(lastRoomKey,JSON.stringify({code,at:Date.now(),tv,id:playerId}));
+ }catch{}
+}
+function lastSeat(){
+ try{
+  const r=JSON.parse(localStorage.getItem(lastRoomKey));
+  if(!r||Date.now()-r.at>43200000||!/^[A-Z2-9]{6}$/.test(r.code)||!storedName(r.code))return;
+  if(localStorage.getItem('family-player-'+r.code)!==r.id)return;
+  if(r.tv&&!validReconnectToken(localStorage.getItem('family-token-'+r.code)))return;
+  return r;
+ }catch{}
+}
+function resumeButton(c){
+ const r=lastSeat();
+ if(!r||c&&r.code!==c.toUpperCase())return '';
+ return '<button class="wide big" onclick="resumeRoom()">↩ '+tr('Reprendre ma partie','Wróć do gry')+'<small style="display:block">'+esc(storedName(r.code))+' · '+r.code+'</small></button>';
+}
+function resumeRoom(){
+ const r=lastSeat();
+ if(!r||role)return;
+ if(r.tv)history.replaceState(null,'',location.pathname+'?join='+r.code+'#tv='+encodeURIComponent(r.tv));
+ joinForm(storedName(r.code),r.code);
+ joinStart();
+}
+function restoreSeat(pid){
+ if(!room.escape&&room.phase==='open'&&room.activeIds&&allowed(pid)&&!room.activeIds.includes(pid))room.activeIds.push(pid);
+}
