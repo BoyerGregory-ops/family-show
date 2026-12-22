@@ -12,5 +12,11 @@ function renderHostTV(){if(!room)return;let ps=scores(),phase=room.phase,oldRect
 function startDemo(){winnerSpotReset();cinemaReset();clearTimeout(autoTimer);clearTimeout(deadlineTimer);clearInterval(pollTimer);demoMode=true;role='host';local=false;players.clear();showPrev.clear();duelHistory.clear();winRun=0;lastWinner=null;voiceEnabled=false;humourEnabled=true;document.body.classList.remove('player');Array.from({length:25},(_,i)=>'Joueur '+(i+1)).forEach((name,i)=>players.set('demo'+i,{name,score:(25-i)*40,online:true}));room={phase:'lobby',round:0,total:5,mode:'mix',winner:null,seconds:7,duel:[]};rememberShow(scores());deck=buildDeck('mix',5,true);next()}
 function demoRespond(){let candidates=shuffle([...players.keys()].filter(allowed)),q=current,r=room.round;candidates.forEach((pid,i)=>setTimeout(()=>{if(!demoMode||room?.round!==r||room.phase!=='open')return;if(['estimate','price'].includes(q.type))hostMessage(pid,{type:'estimate',round:r,value:Math.max(0,q.value-(i+1)*Math.max(1,q.value*.015))});else hostMessage(pid,{type:'answer',round:r,index:i%4===0?(q.correct+1)%q.opts.length:q.correct})},350+i*100))}
 function exitDemo(){winnerSpotReset();cinemaReset();demoMode=false;clearTimeout(autoTimer);clearTimeout(deadlineTimer);players.clear();room=null;current=null;deck=[];showPrev.clear();role='';home()}
-function renderHost(){if(room?.phase==='ready'){cinemaHide();winnerSpotReset();renderCountdown(room);soundPanel();return}if(room?.escape){renderEscapeHost();return}renderHostTV();if(typeof soundPanel==='function')soundPanel();cinemaSync();winnerSpotSync();if(room&&room.phase!=='lobby'){const t=teamRank(scores());if(t.length)app.insertAdjacentHTML('beforeend',teamHTML(t,scores()))}}
+function renderHost(){
+ if(room&&!room.escape&&['reading','open','reveal','judge'].includes(room.phase)){
+  if(room.phase==='reading'){cinemaHide();winnerSpotReset();renderReading(room)}
+  else {renderBoard();cinemaSync();winnerSpotSync()}
+  soundPanel();fitBoard();return;
+ }
+ if(room?.phase==='ready'){cinemaHide();winnerSpotReset();renderCountdown(room);soundPanel();return}if(room?.escape){renderEscapeHost();return}renderHostTV();if(typeof soundPanel==='function')soundPanel();cinemaSync();winnerSpotSync();if(room&&room.phase!=='lobby'){const t=teamRank(scores());if(t.length)app.insertAdjacentHTML('beforeend',teamHTML(t,scores()))}}
 
