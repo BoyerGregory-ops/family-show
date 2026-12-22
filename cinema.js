@@ -40,3 +40,44 @@ function cinemaSync(){
  const spec=cinemaSpec(q,room.round,room.total,phase,ps,names);if(!spec)return;
  let node=document.createElement('section');node.className='cinema '+spec.kind;node.setAttribute('aria-hidden','false');node.style.setProperty('--cin-duration',spec.duration+'ms');node.innerHTML=cinemaMarkup(spec);node.querySelector('.cin-skip').addEventListener('click',cinemaHide);document.body.appendChild(node);cinemaNode=node;cinemaTimer=setTimeout(cinemaHide,spec.duration);
 }
+
+function startCountdown(go){
+ const session=room,ms=room.round===1?5000:3000;
+ room.phase='ready';room.deadline=0;room.startsAt=Date.now()+ms;
+ const target=room.startsAt;
+ publish();
+ function launch(){
+  if(room!==session||room.phase!=='ready'||room.startsAt!==target)return;
+  const left=target-Date.now();
+  if(left>0){scheduleAuto('ready',left,launch);return}
+  updateCountdown(room);go();
+ }
+ scheduleAuto('ready',Math.max(0,target-Date.now()),launch);
+}
+function renderCountdown(s){
+ const host=role==='host',first=s.round===1;
+ const title=first?'La partie va démarrer':'Question suivante';
+ const polish=first?'Gra zaraz się zacznie':'Następne pytanie';
+ const names=(s.duel||[]).map(id=>(host?players.get(id):s.players.find(p=>p.id===id))?.name||'');
+ const spec=host?cinemaSpec(current||{},s.round,s.total,'ready',[],names):null;
+ const label=s.mode==='escape'?'ESCAPE GAME':(first?'FAMILY SHOW':spec?.title||'FAMILY SHOW')+' · '+s.round+' / '+s.total;
+ app.innerHTML=`<section class="fs-count ${spec?.kind||''} ${cinemaEnabled?'':'still'}">
+  <div class="fs-stage">
+   <div class="fs-label">${esc(label)}</div>
+   <h1>${host?title:tr(title,polish)}</h1>
+   ${host?'<div class="fs-sub">'+polish+'</div>':''}
+   <div class="fs-dial"><strong id="fs-number" role="timer"></strong></div>
+   ${names.length?'<div class="fs-sub">'+esc(names.join('  vs  '))+'</div>':''}
+   <div id="status" role="status"></div>
+  </div></section>`;
+ updateCountdown(s);
+}
+function updateCountdown(s){
+ const el=$('fs-number');if(!el)return;
+ const left=s.startsAt-(role==='host'?Date.now():hostClock());
+ const value=left>0?String(Math.min(s.round===1?5:3,Math.ceil(left/1000))):'…';
+ if(el.textContent===value)return;
+ el.textContent=value;
+ if(cinemaEnabled&&!matchMedia('(prefers-reduced-motion: reduce)').matches)
+  el.animate?.([{transform:'scale(.78)',opacity:.5},{transform:'scale(1)',opacity:1}],{duration:210,easing:'ease-out'});
+}
