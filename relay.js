@@ -4,14 +4,14 @@
 // addressed envelopes. Only the public room code and routing keys are visible.
 let relay=null;
 function useRelay(){
- return !new URLSearchParams(location.search).has('direct')&&!!window.nacl?.box&&!!window.supabase?.createClient;
+ return !!window.nacl?.box&&!!window.supabase?.createClient;
 }
 function relay64(b){let s='';for(let i=0;i<b.length;i+=8192)s+=String.fromCharCode(...b.subarray(i,i+8192));return btoa(s)}
 const relayBytes=s=>Uint8Array.from(atob(s),x=>x.charCodeAt(0));
 function relayStop(){
  const r=relay;relay=null;
  if(!r)return;
- clearInterval(r.beat);clearTimeout(r.limit);clearTimeout(r.flush);
+ clearInterval(r.beat);clearInterval(r.registryBeat);if(r.registered)roomRegistry(r.code,r.me,true).catch(()=>{});clearTimeout(r.limit);clearTimeout(r.flush);
  r.client.removeAllChannels().finally(()=>r.client.realtime.disconnect());
  document.getElementById('netBanner')?.remove();
 }
@@ -23,16 +23,34 @@ function relayNotice(message){
  document.body.append(el)}
  el.textContent=message;
 }
-function relayOpen(name){
+async function roomRegistry(roomCode,key,close=false){
+ const response=await cloudFetch('/rest/v1/rpc/fs49_host_room',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({p_code:roomCode,p_key:key,p_close:close})});
+ if(await response.json()!==true)throw Error('Salle non autorisée ou code déjà utilisé.');
+}
+async function relayOpen(name){
  const tv=role==='host',keys=nacl.box.keyPair(),me=relay64(keys.publicKey);
+ const requestedCode=code;
+ let pinned=null;
+ try{
+  if(tv)await roomRegistry(requestedCode,me);
+  else{
+   const response=await fetch(MUSIC_CLOUD_URL+'/rest/v1/rpc/fs49_find_room',{method:'POST',headers:{apikey:MUSIC_CLOUD_KEY,'Content-Type':'application/json'},body:JSON.stringify({p_code:requestedCode})});
+   if(!response.ok)throw Error('Service des salles indisponible.');
+   pinned=await response.json();
+   if(typeof pinned!=='string'||!/^([a-zA-Z0-9+/]{43}=)$/.test(pinned))throw Error('Aucune salle active pour ce code.');
+   const invitedKey=new URLSearchParams(location.hash.slice(1)).get('tv');
+   if(invitedKey&&invitedKey!==pinned)throw Error('Invitation expirée. Demande le nouveau lien.');
+  }
+ }catch(e){if(code===requestedCode){role='';status(e.message||'Accès refusé.');}return;}
+ if(role!==(tv?'host':'player')||code!==requestedCode){if(tv)roomRegistry(requestedCode,me,true).catch(()=>{});return;}
  const client=window.supabase.createClient(MUSIC_CLOUD_URL,MUSIC_CLOUD_KEY,{
  auth:{persistSession:false,autoRefreshToken:false,detectSessionInUrl:false},
  realtime:{params:{eventsPerSecond:30}}});
- const channel=client.channel('fs481-'+code,{config:{broadcast:{self:false,ack:true}}});
- const r=relay={client,me,connected:false};
+ const channel=client.channel('fs490-'+code,{config:{broadcast:{self:false,ack:true}}});
+ const r=relay={client,me,connected:false,code:requestedCode,registered:tv};
  const peers=new Map(),out=new Map(),token=tv?'':reconnectToken(code);
- let target=new URLSearchParams(location.hash.slice(1)).get('tv');
- if(new URLSearchParams(location.search).get('join')!==code)target=null;
+ let target=pinned;
+ if(!tv)target=pinned;
  let last=0,joined=false,ready=false,missed=0;
  function emit(payload){
   if(relay!==r||!r.connected)return;
@@ -70,7 +88,7 @@ function relayOpen(name){
  }
  function receivePacket(payload){
   if(relay!==r||!payload)return;
-  if(tv&&payload.ask){emit({advert:me});return}
+  if(tv&&payload.ask)return;
   if(!tv&&!target&&typeof payload.advert==='string'&&/^[a-zA-Z0-9+/]{43}=$/.test(payload.advert)){
    target=payload.advert;hello();return;
   }
@@ -127,6 +145,7 @@ function relayOpen(name){
  if(!tv)answerRetry=setInterval(()=>{
   if(pendingAnswer&&view?.phase==='open'&&view.round===pendingAnswer.round&&link?.open&&!view.answered)sendTo('host',pendingAnswer)
  },1100);
+ if(tv)r.registryBeat=setInterval(()=>roomRegistry(requestedCode,me).catch(()=>abort('Autorisation organisateur expirée. Reconnecte-toi.')),45000);
  channel.subscribe(s=>{
   if(relay!==r)return;
   r.connected=s==='SUBSCRIBED';

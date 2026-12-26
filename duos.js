@@ -30,9 +30,10 @@
  ['Fromage local · 500 g','Lokalny ser · 500 g',609],
  ['Eau · 6 × 1,5 L','Woda · 6 × 1,5 l',6*62]
  ];
+ items.push(['Ticket de bus','Bilet autobusowy',190],['Pass transport mensuel','Bilet miesięczny',4900],['Taxi · prise en charge','Taxi · start',310],['Taxi · 1 h d’attente','Taxi · godzina oczekiwania',3370],['Essence · 1 L','Benzyna · 1 l',196],['Forfait mobile · mois','Abonament komórkowy',1106],['Internet fixe · mois','Internet domowy',3014],['Salle de sport · mois','Siłownia · miesiąc',3838],['Piscine · adulte','Basen · dorosły',400],['Streaming 4K · mois','Streaming 4K · miesiąc',2199],['Jean type 501','Dżinsy typu 501',8917],['Robe d’été','Sukienka letnia',3647],['Chaussures de running','Buty do biegania',10375],['Coupe homme','Fryzjer męski',2200],['Shampoing + coupe femme','Fryzjer damski',4700],['Ménage · 1 h','Sprzątanie · godzina',1600],['Pommes de terre · 1 kg','Ziemniaki · 1 kg',198],['Repas pour deux · restaurant gamme moyenne','Posiłek dla dwóch osób',6500]);
  items.forEach(([a,b,x],i)=>items.slice(i+1).forEach(([c,d,y])=>{
   const ratio=Math.max(x,y)/Math.min(x,y);
-  if(ratio<1.35||ratio>3.9||a.split(' · ')[0]===c.split(' · ')[0]||a.endsWith('œufs')&&c.endsWith('œufs'))return;
+  if(a.replace(/^\d+ × /,'').split(' · ')[0]===c.replace(/^\d+ × /,'').split(' · ')[0]||ratio<1.35||ratio>3.9||a.split(' · ')[0]===c.split(' · ')[0]||a.endsWith('œufs')&&c.endsWith('œufs'))return;
   BANK.push({type:'quiz',cat:'price',level:'medium',historyKey:'prix|'+a+'|'+c,
     opts:[[a,b],[c,d]],prices:[x,y],correct:+(y>x),fr:'Lequel coûte le plus cher ?',pl:'Co kosztuje więcej ?'});
  }));

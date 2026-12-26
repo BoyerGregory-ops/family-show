@@ -1,0 +1,25 @@
+const fs=require('fs'),vm=require('vm'),assert=require('node:assert/strict');
+const mem=new Map(), dummy={innerHTML:'',classList:{add(){},remove(){},toggle(){}},querySelector(){return null},querySelectorAll(){return []},insertAdjacentHTML(){},style:{}};
+const c=vm.createContext({console,window:{addEventListener(){}},document:{getElementById:id=>id==='app'?dummy:null,body:dummy,querySelectorAll:()=>[]},localStorage:{getItem:k=>mem.get(k),setItem:(k,v)=>mem.set(k,v),removeItem:k=>mem.delete(k)},setTimeout:()=>0,clearTimeout(){},setInterval:()=>0,clearInterval(){},crypto:require('node:crypto').webcrypto,navigator:{},performance,URLSearchParams,URL});
+for (const f of ['questions.js','questions-extra.js','humour.js','cinema.js','show.js','rhythm.js','spotlight.js','route.js','game.js','mission.js','relay.js','stage.js','duos.js','edition.js','bank49.js'])vm.runInContext(fs.readFileSync(f,'utf8'),c,{filename:f});
+const stats=vm.runInContext(`
+(()=>{let cats=Object.fromEntries(Object.entries(Object.groupBy(BANK,q=>q.cat)).map(([k,v])=>[k,v.length]));
+let all=buildDeck('football',100,false),keys=all.map(questionKey);
+playedKeys.clear();
+let a=buildDeck('football',20,false);a.forEach(rememberPlayed);
+let b=buildDeck('football',20,false);b.forEach(rememberPlayed);
+let overlap=b.some(q=>a.some(x=>questionKey(q)===questionKey(x)));
+let c=buildDeck('route',40,false);c.forEach(rememberPlayed);
+let d=buildDeck('route',40,false);
+let routeOverlap=d.some(q=>c.some(x=>questionKey(q)===questionKey(x)));
+let p=buildDeck('price',40,false);
+let mixed=buildDeck('mix',300,false);
+return {cats,footballUnique:new Set(keys).size,overlap,routeOverlap,routeN:c.length,prices:p.length,priceValid:p.every(q=>q.opts.length===2&&q.correct>=0),mixN:mixed.length,mixUnique:new Set(mixed.map(questionKey)).size,errors:BANK.filter(q=>q.opts.some(x=>x[0]==null||x[1]==null)).length};})()
+`,c);
+console.log(stats);
+assert(!stats.overlap&&!stats.routeOverlap&&stats.routeN===40&&stats.priceValid&&!stats.errors&&stats.mixN===stats.mixUnique);
+console.log('PASS : catégories, rotation, prix, parties mélangées et syntaxe.');
+const host=vm.runInContext(`
+(()=>{role='host';seat='local-host';playerId=seat;local=false;players=new Map([[seat,{name:'Greg',online:true,lastSeen:Infinity,score:0}],[ 'guest',{name:'Invité',online:true,lastSeen:Date.now(),score:0}]]);current=buildDeck('football',1,false)[0];room={phase:'open',round:1,total:10,deadline:Date.now()+10000,openedAt:Date.now(),duel:[],activeIds:[seat,'guest'],correctOrder:[],winner:null};view=stateFor(seat);chosen=null;renderHost=()=>{};winnerSpotSync=()=>{};answer(current.correct);return {answered:players.get(seat).answered,correctCount:players.get(seat).correctCount,gain:players.get(seat).gain,guest:!!players.get('guest').answered};})()
+`,c);
+console.log('Organisateur-joueur:',host);assert(host.answered&&host.correctCount===1&&host.gain>0&&!host.guest);

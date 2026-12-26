@@ -89,3 +89,5 @@ body:has(.fs-board) .spot-live :is(.spot-label,.spot-pl){display:none}
 body:has(.fs-board) .spot-live .spot-name{font-size:min(2.4vw,4vh);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 body:has(.fs-board) .spot-live .spot-meta{font-size:min(1.3vw,2.4vh);white-space:nowrap}
 @media(max-width:680px){body:has(.fs-board) .winner-spot.spot-live{display:none}}
+
+.mystery {display:flex;flex-direction:column;justify-content:center;min-height:0;gap:6px;max-width:100%}.mystery .photo{width:100%;object-fit:contain;max-height:42vh}.mystery a{font-size:.72rem;color:inherit;text-align:center}.player .mystery .photo{max-height:30vh}

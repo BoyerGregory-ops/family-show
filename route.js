@@ -162,14 +162,14 @@ Après le passage du train, le feu rouge clignote encore. Quand repartir ?|Aprè
   box.hidden=!active;field.disabled=active;
   if(!active)return;
   field.value='40';
-  box.innerHTML='<strong>🚦 Série '+(index+1)+' / 3 · France</strong><br>40 questions en français · Une seule réponse par question. Classement aux points et résultat sur 40. Objectif 35/40.<br><small>Entraînement familial, hors examen officiel. La série change à chaque partie.'+(save?'':' Mémoire locale indisponible.')+'</small>';
+  box.innerHTML='<strong>🚦 Série de 40 · France</strong><br>40 questions en français · Une seule réponse par question. Classement aux points et résultat sur 40. Objectif 35/40.<br><small>Entraînement familial, hors examen officiel. La série change à chaque partie.'+(save?'':' Mémoire locale indisponible.')+'</small>';
  }
  function result(ps){
   return '<div class="notice"><strong>🚦 Code de la route · Objectif 35/40</strong><br>Classement aux points · Bonnes réponses</div>'+ps.map((p,i)=>'<div class="score"><span class="rank">'+(i+1)+'</span><strong>'+esc(p.name)+'</strong><span>'+p.score+' pts</span><strong>'+(p.correctCount>=35?'✅ ':'')+p.correctCount+'/40</strong></div>').join('');
  }
  const jokes=['Le GPS demande si on veut éviter les mauvaises réponses.','Le moniteur vient de lâcher la poignée de la portière.','Qui a mis un rond-point dans le salon ?','Prochain arrêt, le contrôle technique des buzzers.','Même le radar a demandé le ralenti.','Le copilote avait la réponse. Après la correction, évidemment.','Le créneau était parfait. Il manquait juste la voiture.','Le GPS recalcule le classement.'];
  if(typeof HUMOUR!=='undefined')for(const line of jokes)HUMOUR.road.push([line,'🚦']);
- return {deck,opened,settings,result,jokes};
+ return {sets,deck,opened,settings,result,jokes};
 })();
 async function refreshFamily(btn){
  if(!navigator.onLine){alert('Connexion indisponible. Reconnecte cet appareil avant d’actualiser.');return}
