@@ -155,11 +155,11 @@ Ratatouille|Ratatuj|Rémy|Remy
 Le Monde de Nemo|Gdzie jest Nemo?|Marin|Marlin
 Là-haut|Odlot|Carl Fredricksen
 Monstres et Cie|Potwory i spółka|Bob Razowski|Mike Wazowski
-Rebelle|Merida Waleczna|Merida
 Les Indestructibles|Iniemamocni|Violette Parr|Violet Parr
 Shrek|Shrek|Fiona
 Dragons|Jak wytresować smoka|Krokmou|Szczerbatek
 `);
+batch('quiz','screen',`Quel personnage Pixar est une princesse écossaise particulièrement douée à l’arc ?|Która bohaterka Pixara jest szkocką księżniczką świetnie władającą łukiem?|Mérida~Merida|Raiponce~Roszpunka|Elsa~Elsa|Belle~Bella`);
 facts('sport','Dans quel sport utilise-t-on % ?','W jakim sporcie używa się %?',`
 un sabre en compétition|szabli|Escrime|Szermierka
 un volant|lotki|Badminton|Badminton
@@ -326,7 +326,6 @@ Une rose des vents indique principalement quoi ?|Co wskazuje róża wiatrów?|Le
 Quel est le résultat de 15 % de 200 ?|Ile to 15% z 200?|30~30|15~15|20~20|45~45
 `);
 facts('stars','Quel est le vrai nom de la célébrité % ?','Jak naprawdę nazywa się gwiazda %?',`
-Omar Sy|Omar Sy|Omar Sy
 Patrick Bruel|Patrick Bruel|Patrick Benguigui
 Dany Boon|Dany Boon|Daniel Hamidou
 Vin Diesel|Vin Diesel|Mark Sinclair
@@ -345,11 +344,12 @@ Zazie|Zazie|Isabelle de Truchis de Varennes
 Hoshi|Hoshi|Mathilde Gerner
 Soprano|Soprano|Saïd M'Roumbaba
 Booba|Booba|Élie Yaffa
-Vianney|Vianney|Vianney Bureau
 Grand Corps Malade|Grand Corps Malade|Fabien Marsaud
 Gims|Gims|Gandhi Djuna
 `);
-batch('quiz','stars',`Quelle actrice a incarné Hermione Granger au cinéma ?|Która aktorka grała Hermionę Granger?|Emma Watson~Emma Watson|Emma Stone~Emma Stone|Jennifer Lawrence~Jennifer Lawrence|Keira Knightley~Keira Knightley
+batch('quiz','stars',`Quel acteur français incarne Assane Diop dans la série Lupin ?|Który francuski aktor gra Assane'a Diopa w serialu Lupin?|Omar Sy~Omar Sy|Kad Merad~Kad Merad|Dany Boon~Dany Boon|Jean Dujardin~Jean Dujardin
+Quel chanteur a interprété le titre Je m'en vais ?|Który piosenkarz wykonywał utwór Je m'en vais?|Vianney~Vianney|Kendji Girac~Kendji Girac|Soprano~Soprano|Slimane~Slimane
+Quelle actrice a incarné Hermione Granger au cinéma ?|Która aktorka grała Hermionę Granger?|Emma Watson~Emma Watson|Emma Stone~Emma Stone|Jennifer Lawrence~Jennifer Lawrence|Keira Knightley~Keira Knightley
 Quel acteur a joué le capitaine Jack Sparrow ?|Który aktor grał kapitana Jacka Sparrowa?|Johnny Depp~Johnny Depp|Orlando Bloom~Orlando Bloom|Brad Pitt~Brad Pitt|Tom Cruise~Tom Cruise
 Quelle actrice américaine a joué dans Pretty Woman ?|Która amerykańska aktorka zagrała w Pretty Woman?|Julia Roberts~Julia Roberts|Sandra Bullock~Sandra Bullock|Nicole Kidman~Nicole Kidman|Cameron Diaz~Cameron Diaz
 Quel acteur français joue Philippe Abrams dans Bienvenue chez les Ch'tis ?|Który aktor gra Philippe Abrams w Jeszcze dalej niż Północ?|Kad Merad~Kad Merad|Dany Boon~Dany Boon|Jean Dujardin~Jean Dujardin|Omar Sy~Omar Sy

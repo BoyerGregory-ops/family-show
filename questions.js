@@ -38,7 +38,7 @@ Quel est le nom du bonhomme de neige de La Reine des neiges ?|Jak nazywa się ba
 De quelle couleur est Shrek ?|Jakiego koloru jest Shrek?|Vert~Zielony|Bleu~Niebieski|Rouge~Czerwony|Jaune~Żółty
 Comment s'appelle le cow-boy de Toy Story ?|Jak nazywa się kowboj z Toy Story?|Woody~Woody|Buzz~Buzz|Rex~Rex|Andy~Andy
 Quel animal est Simba ?|Jakim zwierzęciem jest Simba?|Lion~Lew|Tigre~Tygrys|Léopard~Lampart|Guépard~Gepard
-Quel est le prénom de l'enfant dans Maman, j'ai raté l'avion ?|Jak ma na imię chłopiec z filmu Kevin sam w domu?|Kevin~Kevin|Michael~Michael|Peter~Peter|Daniel~Daniel
+Quel est le prénom de l'enfant dans Maman, j'ai raté l'avion ?|Jak ma na imię chłopiec przypadkowo zostawiony sam w domu na święta?|Kevin~Kevin|Michael~Michael|Peter~Peter|Daniel~Daniel
 Dans quelle série trouve-t-on Eleven ?|W którym serialu występuje Jedenastka?|Stranger Things~Stranger Things|Friends~Przyjaciele|Mercredi~Wednesday|Lost~Lost
 Dans quel film Jack Sparrow apparaît-il ?|W którym filmie występuje Jack Sparrow?|Pirates des Caraïbes~Piraci z Karaibów|Titanic~Titanic|Avatar~Avatar|Matrix~Matrix
 Quel héros de BD vit dans un village gaulois ?|Który bohater komiksu mieszka w galijskiej wiosce?|Astérix~Asteriks|Tintin~Tintin|Lucky Luke~Lucky Luke|Gaston~Gaston
