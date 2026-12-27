@@ -10,7 +10,7 @@ const customThemeInfo={
 let customThemes=new Set(),customDuels=false;
 try{const saved=JSON.parse(localStorage.getItem('fs49-custom-themes')||'[]');if(Array.isArray(saved))customThemes=new Set(saved.filter(k=>Object.prototype.hasOwnProperty.call(customThemeInfo,k)));customDuels=localStorage.getItem('fs49-custom-duels')==='1'}catch{}
 function saveCustomThemes(){try{localStorage.setItem('fs49-custom-themes',JSON.stringify([...customThemes]));localStorage.setItem('fs49-custom-duels',customDuels?'1':'0')}catch{}}
-function customThemeCount(k){return k==='music'?selectedMusicTracks().length:k==='route'?roadQuiz.sets.flat().length:BANK.filter(q=>q.cat===k&&q.type!=='manual').length}
+function customThemeCount(k){return k==='music'?selectedMusicTracks().length:k==='route'?roadQuiz.sets.flat().length:new Set(difficultyPool(BANK.filter(q=>q.cat===k&&q.type!=='manual')).map(questionKey)).size}
 function customThemeHTML(){
  return Object.entries(customThemeInfo).map(([k,[icon,label,color]])=>`<label class="theme-tile ${customThemes.has(k)?'chosen-theme':''}" style="--theme-accent:${color}"><input type="checkbox" value="${k}" ${customThemes.has(k)?'checked':''} onchange="toggleCustomTheme(this.value,this.checked)"><span class="theme-icon">${icon}</span><span class="theme-copy"><strong>${label}</strong><small id="theme-count-${k}">${customThemeCount(k)} ${k==='music'?'morceaux':'questions'}</small></span><span class="theme-check" aria-hidden="true">✓</span></label>`).join('');
 }
@@ -19,11 +19,11 @@ function toggleCustomTheme(k,checked){
  if(checked)customThemes.add(k);else customThemes.delete(k);saveCustomThemes();syncMode();
 }
 function selectCustomThemes(all){
- customThemes.clear();if(all)for(const k of Object.keys(customThemeInfo))if(k!=='music'||customThemeCount(k)>=4)customThemes.add(k);
+ customThemes.clear();if(all)for(const k of Object.keys(customThemeInfo))if(customThemeCount(k)>0&&(k!=='music'||customThemeCount(k)>=4))customThemes.add(k);
  saveCustomThemes();const box=$('themeTiles');if(box)box.innerHTML=customThemeHTML();syncMode();
 }
 function customSummary(){return [...customThemes].map(k=>customThemeInfo[k]?.[1]).filter(Boolean).join(' · ')}
-function customReady(){if(!customThemes.size)return 'Choisis au moins un thème.';if(customThemes.has('music')&&selectedMusicTracks().length<4)return 'Blind test : importe ou sélectionne au moins 4 morceaux, ou décoche ce thème.';return ''}
+function customReady(){if(!customThemes.size)return 'Choisis au moins un thème.';if(customThemes.has('music')&&selectedMusicTracks().length<4)return 'Blind test : importe ou sélectionne au moins 4 morceaux, ou décoche ce thème.';if([...customThemes].some(k=>!customThemeCount(k)))return 'Un thème sélectionné ne contient aucune question à ce niveau. Change le niveau ou décoche ce thème.';return ''}
 function syncCustomThemes(){
  const panel=$('customSettings'),mode=$('mode');if(!panel||!mode)return;
  const active=mode.value==='custom';panel.hidden=!active;if(!active)return;
@@ -44,8 +44,13 @@ function syncMode(){
  $('escapeSettings').hidden=!mission;
  $('length').parentElement.hidden=mission;
  $('speed').parentElement.hidden=mission;
+ $('difficultySettings').hidden=!difficultyMode(v);
+ if(difficultyMode(v)){
+  const note=$('difficultyInfo'),n=v==='mix'||v==='custom'?null:modeDifficultyCount(v);
+  note.textContent=n===null?'Les thèmes sélectionnés suivent ce niveau ; code de la route et blind test restent au format standard.':n+' questions disponibles à ce niveau'+(Number($('length').value)>n?' · La partie sera limitée à '+n+' questions.':'.');
+ }
  $('musicSettings').hidden=!(isLibraryMode(v)||v==='mix'||v==='custom'&&customThemes.has('music'));
- syncCustomThemes();if(lobbyStep===2&&$('forward')&&v!=='custom')$('forward').disabled=false;
+ syncCustomThemes();if(lobbyStep===2&&$('forward')&&v!=='custom')$('forward').disabled=!!difficultyStatus(v);
 }
 function stepTo(i,restoring=false){
  if(!$('steps')||i<0||i>3)return;
@@ -53,6 +58,7 @@ function stepTo(i,restoring=false){
   if(i>1&&!teamReady())i=1;
   if(i===3&&![...players.values()].some(p=>p.online))i=0;
   if(i===3&&$('mode').value==='custom'&&customReady()){status(customReady());return}
+  if(i===3&&difficultyStatus($('mode').value)){status(difficultyStatus($('mode').value));return}
   if(i===3&&isLibraryMode($('mode').value)&&selectedMusicTracks().length<Math.max(4,+$('length').value)){
    $('musicSettings').querySelector('details').open=true;refreshTrackChoice(true);return;
   }
@@ -63,10 +69,10 @@ function stepTo(i,restoring=false){
  document.querySelectorAll('[data-step]').forEach(p=>p.hidden=Number(p.dataset.step)!==i);
  $('previous').hidden=i===0;$('forward').hidden=i===3;$('launch').hidden=i!==3;
  $('forward').textContent=['Valider les joueurs →','Valider les équipes →','Valider le jeu →'][i]||'';
- $('forward').disabled=i===1&&!teamReady()||i===2&&$('mode').value==='custom'&&!!customReady();
+ $('forward').disabled=i===1&&!teamReady()||i===2&&($('mode').value==='custom'?!!customReady():!!difficultyStatus($('mode').value));
  if(i===3){
   const describe=id=>esc($(id).selectedOptions[0]?.textContent);
-  const scope=$('mode').value==='escape'?describe('mission-id')+' · '+describe('mission-minutes'):describe('mode')+' · '+describe('length')+' questions · '+describe('speed')+($('mode').value==='custom'?'<div class="recap-themes">'+esc(customSummary())+'</div>':'');
+  const scope=$('mode').value==='escape'?describe('mission-id')+' · '+describe('mission-minutes'):describe('mode')+' · '+describe('length')+' questions · '+describe('speed')+(difficultyMode($('mode').value)?' · '+difficultyLabels[selectedDifficulty]:'')+($('mode').value==='custom'?'<div class="recap-themes">'+esc(customSummary())+'</div>':'');
   $('recap').innerHTML='<strong>'+scope+'</strong><br>'+[...players.values()].filter(p=>p.online).length+' joueur(s) · '+(room.teamCount?room.teamCount+' équipes':'Individuel');
   if($('launch').disabled)status('Vérifie les joueurs connectés et les équipes avant le départ.');
  }

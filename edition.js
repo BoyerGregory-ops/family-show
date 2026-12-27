@@ -47,6 +47,29 @@ rememberPlayed=function(q){
  if(!demoMode&&q)playedKeys.delete(questionKey(q));
  oldRemember(q);
 };
+// Knowledge difficulty is deliberately separate from the existing scoring styles.
+const difficultyLabels={all:'Variée',easy:'Facile',medium:'Intermédiaire',hard:'Expert'};
+let selectedDifficulty='all';
+try{const d=localStorage.getItem('fs49-difficulty');if(Object.prototype.hasOwnProperty.call(difficultyLabels,d))selectedDifficulty=d}catch{}
+function questionDifficulty(q){
+ if(q.cat==='route'||q.type==='music'||q.type==='manual')return 'standard';
+ if(q.prices){const ratio=Math.max(...q.prices)/Math.min(...q.prices);return ratio>=2.6?'easy':ratio<=1.65?'hard':'medium';}
+ return q.difficulty||q.level||'medium';
+}
+function difficultyPool(pool,d=selectedDifficulty){return d==='all'?pool:pool.filter(q=>['standard',d].includes(questionDifficulty(q)))}
+function difficultyMode(mode){return !['route','escape','music','custommusic','melodies','manual'].includes(mode)}
+function setDifficulty(value){
+ if(!Object.prototype.hasOwnProperty.call(difficultyLabels,value))return;
+ selectedDifficulty=value;try{localStorage.setItem('fs49-difficulty',value)}catch{}syncMode();
+}
+function modeDifficultyCount(mode){
+ const pool=mode==='duel'?BANK.filter(q=>q.type==='quiz'&&q.cat!=='price'):BANK.filter(q=>q.cat===mode);
+ return new Set(difficultyPool(pool).map(questionKey)).size;
+}
+function difficultyStatus(mode){
+ if(!difficultyMode(mode)||mode==='mix'||mode==='custom')return '';
+ const n=modeDifficultyCount(mode);return n===0?'Aucune question à ce niveau : choisis un autre niveau.':'';
+}
 function rotation(pool){
  const rank=new Map([...playedKeys].map((k,i)=>[k,i]));
  const unique=[...new Map(pool.map(q=>[questionKey(q),q])).values()];
@@ -74,7 +97,7 @@ function rotation(pool){
 // Each selected theme is represented once per cycle when enough fresh questions exist.
 function customDeck(n,canDuel,themes=customThemes,withDuels=customDuels){
  const valid=[...new Set(themes)].filter(k=>Object.prototype.hasOwnProperty.call(customThemeInfo,k));
- const groups=valid.map(k=>rotation(k==='route'?roadQuiz.sets.flat():k==='music'?customTracks:BANK.filter(q=>q.cat===k&&q.type!=='manual')));
+ const groups=valid.map(k=>rotation(difficultyPool(k==='route'?roadQuiz.sets.flat():k==='music'?customTracks:BANK.filter(q=>q.cat===k&&q.type!=='manual'))));
  const seen=new Set(),fresh=[],old=[],rank=new Map([...playedKeys].map((k,i)=>[k,i]));
  for(const group of groups){const q=[];for(const item of group){const key=questionKey(item);if(seen.has(key))continue;seen.add(key);if(!demoMode&&rank.has(key))old.push(item);else q.push(item)}fresh.push(q)}
  const out=[];
@@ -88,11 +111,11 @@ buildDeck=function(mode,n,canDuel){
  if(mode==='route')return rotation(roadQuiz.sets.flat()).slice(0,40).map(prepared);
  if(mode==='melodies')return rotation(BANK.filter(q=>q.notes)).slice(0,n).map(prepared);
  if(isLibraryMode(mode))return rotation(customTracks).slice(0,n).map(prepared);
- const quizzes=BANK.filter(q=>q.type==='quiz'&&q.cat!=='price');
+ const quizzes=difficultyPool(BANK.filter(q=>q.type==='quiz'&&q.cat!=='price'));
  const duel=q=>({...q,type:'duel',cat:'duel',historyKey:questionKey(q)});
  if(mode==='duel')return canDuel?rotation(quizzes).slice(0,n).map(duel).map(prepared):[];
- if(mode!=='mix')return priceRounds(rotation(BANK.filter(q=>q.cat===mode)).slice(0,n).map(prepared));
- const source=[...quizzes,...BANK.filter(q=>['tf','estimate','photo','price'].includes(q.cat)),...customTracks];
+ if(mode!=='mix')return priceRounds(rotation(difficultyPool(BANK.filter(q=>q.cat===mode))).slice(0,n).map(prepared));
+ const source=difficultyPool([...quizzes,...BANK.filter(q=>['tf','estimate','photo','price'].includes(q.cat)),...customTracks]);
  const rank=new Map([...playedKeys].map((k,i)=>[k,i]));
  const unique=[...new Map(source.map(q=>[questionKey(q),q])).values()];
  const fresh=unique.filter(q=>demoMode||!rank.has(questionKey(q)));

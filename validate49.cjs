@@ -63,3 +63,39 @@ const customQA=vm.runInContext(`
 console.log('Custom:',customQA);
 assert(customQA.noOutside&&customQA.noRepeat&&customQA.team&&customQA.solo&&customQA.one===27&&customQA.none===0&&Object.values(customQA.types).every(x=>x===8));
 console.log('PASS : choix thématique, équilibre, historique et règle des duels.');
+const r5=vm.runInContext(`(()=>{
+  const originals=BANK.filter(q=>q.type==='tf'),before=JSON.stringify(originals);
+  let correctFirst=0,correctSecond=0,trueFirst=0,falseFirst=0,valid=true;
+  for(const q of originals)for(let i=0;i<20;i++){
+   const p=prepared(q);valid&&=p.opts[p.correct][0]===q.opts[q.correct][0]&&p.opts[p.correct][1]===q.opts[q.correct][1]&&questionKey(p)===questionKey(q);
+   p.correct===0?correctFirst++:correctSecond++;p.opts[0][0]==='Vrai'?trueFirst++:falseFirst++;
+  }
+  const originalUnchanged=before===JSON.stringify(originals);
+  let perLevel={},allValid=true,rotates=true,standard=true,solo=true;
+  for(const level of ['easy','medium','hard']){
+   selectedDifficulty=level;playedKeys.clear();
+   let groups={};
+   for(const cat of ['general','screen','sport','football','miss','stars','generations','noel','tf','estimate','price','photo']){
+    const deck=buildDeck(cat,1000,false);groups[cat]=deck.length;
+    allValid&&=deck.length>0&&deck.every(q=>questionDifficulty(q)===level)&&deck.length===new Set(deck.map(questionKey)).size;
+   }
+   const a=buildDeck('football',4,false);a.forEach(rememberPlayed);const b=buildDeck('football',4,false);
+   rotates&&=a.length===4&&b.length===4&&b.every(q=>!a.some(x=>questionKey(x)===questionKey(q)));
+   const mixed=buildDeck('mix',200,false),custom=customDeck(20,false,new Set(['football','tf','photo']),false);
+   allValid&&=[...mixed,...custom].every(q=>['standard',level].includes(questionDifficulty(q)))&&custom.every(q=>['football','tf','photo'].includes(q.cat));
+   solo&&=[...mixed,...custom].every(q=>q.type!=='duel');
+   standard&&=buildDeck('route',40,false).length===40;
+   perLevel[level]=groups;
+  }
+  selectedDifficulty='all';playedKeys.clear();
+  // Host publishes the same shuffled bilingual choices; duplicate taps do not get extra points.
+  role='host';seat='local-host';playerId=seat;local=false;players=new Map([[seat,{name:'Greg',online:true,lastSeen:Infinity,score:0}],[ 'guest',{name:'Invité',online:true,lastSeen:Date.now(),score:0}]]);
+  current=prepared(originals[0]);room={phase:'open',round:1,total:10,deadline:Date.now()+10000,openedAt:Date.now(),duel:[],activeIds:[seat,'guest'],correctOrder:[],winner:null};
+  const same=JSON.stringify(stateFor(seat).question.opts)===JSON.stringify(stateFor('guest').question.opts);const hidden=stateFor('guest').question.correct==null;
+  view=stateFor(seat);chosen=null;renderHost=()=>{};winnerSpotSync=()=>{};
+  hostMessage(seat,{type:'answer',index:current.correct,round:1});const gain=players.get(seat).gain;hostMessage(seat,{type:'answer',index:current.correct,round:1});
+  return {valid,originalUnchanged,trueFirst,falseFirst,correctFirst,correctSecond,perLevel,allValid,rotates,standard,solo,same,hidden,duplicateSafe:gain>0&&players.get(seat).gain===gain&&players.get(seat).correctCount===1};
+})()`,c);
+console.log('R5:',r5);
+assert(r5.valid&&r5.originalUnchanged&&r5.trueFirst>0&&r5.falseFirst>0&&r5.correctFirst>0&&r5.correctSecond>0&&r5.allValid&&r5.rotates&&r5.standard&&r5.solo&&r5.same&&r5.hidden&&r5.duplicateSafe);
+console.log('PASS : mélange Vrai/Faux, correction, synchronisation des choix, double appui, trois niveaux réels, rotation et route 40.');
