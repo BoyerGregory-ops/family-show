@@ -367,7 +367,12 @@ const presenter=(()=>{
  engine?.addEventListener?.('voiceschanged',refresh);
  return {speak,stop,panel,mount,busy};
 })();
-function spokenText(text){return String(text??'').replace(/(?:[0-9#*]\uFE0F?\u20E3)|[\p{Extended_Pictographic}\p{Emoji_Presentation}\p{Emoji_Modifier}\uFE0F\u200D\u20E3]/gu,'').replace(/\s+/g,' ').trim();}
+function spokenText(text){
+ const strip=s=>String(s??'').replace(/(?:[0-9#*]\uFE0F?\u20E3)|[\p{Extended_Pictographic}\p{Emoji_Presentation}\p{Emoji_Modifier}\uFE0F\u200D\u20E3]/gu,'').replace(/\s+/g,' ').trim();
+ let value=String(text??'');
+ for(const p of players.values())if(p.name&&!strip(p.name))value=value.split(p.name).join('Un joueur');
+ return strip(value);
+}
 function speakText(text){presenter.speak(text)}
 function announceResult(){let correct=['estimate','price'].includes(current.type)?`${current.value} ${current.unit||''}`:current.prices?priceLabels(current)[current.correct][0]:current.opts[current.correct]?.[0];let winner=players.get(room.winner)?.name;const answer=correct?(current.type==='music'?'C’était ':'La réponse est ')+correct+' ! ':'';
  const joke=room.quote?.[0]||room.comment?.[0];

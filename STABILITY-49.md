@@ -6,7 +6,7 @@ This is a candidate, not confirmation of a new production deployment.
 - Room code typed manually no longer inherits the hash key of an unrelated QR invitation.
 - A saved room is only offered after looking up its registry entry and verifying a live, encrypted challenge/response from its TV. Closed rooms are discarded; explicit host close and refresh release the registry, with best-effort pagehide cleanup.
 - QR enlarged to 256 px with a clear quiet zone and manual-code fallback. Dependencies served locally, including QR, NaCl, Supabase SDK and PeerJS, with license files.
-- 11 verified Commons photos (see photo-manifest.js), same-origin JPG files, source/author/license credits on reveal. No question is included unless its image is present in the manifest. The remaining photo candidates were deferred after Wikimedia returned HTTP 429; fetch-photos49.py resumes only missing entries and stops at rate limits.
+- 27 verified Commons photos (see photo-manifest.js), same-origin JPG files, source/author/license credits on reveal. No question is included unless its image is present in the manifest. One unverified candidate (Stonehenge) is omitted rather than showing a blank image. fetch-photos49.py resumes only missing entries and stops at rate limits.
 - 26 repetitive club-city questions replaced by 32 varied football questions; 74 football questions total. The user specifically rejected "FC Lorient in which city?". 
 - TV layout responsive grid, safe margins, optional French-only / Polish-only / bilingual TV labels.
 - Original presenter styles (TV, cinema, cartoon, trailer, warm), selectable available browser TTS, no actor-voice clones. Emoji sequences stripped from spoken text, not from onscreen nicknames.
@@ -14,9 +14,11 @@ This is a candidate, not confirmation of a new production deployment.
 ## QA recorded 2026-12-27
 - node validate49.cjs: PASS for question bank uniqueness, rotation, route 40, prices, organizer player answer.
 - node test-relay49.cjs: PASS live public Supabase Realtime broadcast on a unique synthetic topic, actual encrypted NaCl envelopes and real join/state/answer/reconnect code, isolated in-memory test registry (no real rooms/credentials manipulated).
-- FS49_LOAD=18 node test-relay49.cjs: PASS, 20 independent guest contexts joined within 3790 ms; question received by all in 412 ms in this run; score, identity, live probe, stale room rejection and closing passed.
-- Inspected contact sheet of all 11 images manually. Build and JS syntax checks passed.
+- FS49_LOAD=18 node test-relay49.cjs: PASS, 20 independent guest contexts joined within 3511 ms; question received by all in 245 ms in this run; score, identity, live probe, stale room rejection and closing passed.
+- Inspected contact sheet of all 27 images manually. Build and JS syntax checks passed.
 - Limitations: no physical smartphone/TV/hardware QR scan, no production organizer JWT end-to-end test. Browser preview passed real rendering at 1280×720 and 1920×1080 with all 4 answer buttons within viewport, no overflow for photo or longest new football question, and photo loaded in both. Before release, test a real organizer-authenticated room with manual code/QR if possible while retaining access control. Do not query or change user passwords or auth user data. Do not expose private musical assets.
 - Earlier alternative HTTP mailbox migration was not applied; do not assume it exists. Realtime transport passed synthetic load QA; only change backend if justified by further failures.
 
 - Additional automated quality check: qa-question-leaks.cjs (French and Polish exact answer text in QCM prompts). Replaced Omar Sy self-answer, Vianney full-name prompt, and Polish title leaks for Mérida and Kevin. PASS, no exact answer-in-question remaining in regular QCM. Football source checks include https://www.fff.fr/473-palmares-de-la-coupe-de-france.html, https://ligue1.com/fr/articles/l1_article_289-, https://www.uefa.com/uefachampionsleague/news/0275-1541637ad1db-88aeeefefefd-1000--all-time-european-cup-honours-board/.
+
+- Final compatibility: AbortController rather than AbortSignal.timeout, load-event image fallback for older browsers, service-worker precaches verified photos; emoji-only player names read as "Un joueur". Registry public permission checks verified guest lookup, no anonymous host creation or private room-table listing.

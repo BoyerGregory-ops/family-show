@@ -12,7 +12,7 @@ async function relayStop(){
  const r=relay;relay=null;
  if(!r)return;
  clearInterval(r.beat);clearInterval(r.registryBeat);clearTimeout(r.limit);clearTimeout(r.flush);clearTimeout(r.retryRegistry);
- if(r.registered){try{await roomRegistry(r.code,r.me,true);sessionStorage.removeItem('fs49-host-room')}catch{}}
+ if(r.registered){try{await roomRegistry(r.code,r.me,true);const saved=JSON.parse(sessionStorage.getItem('fs49-host-room')||'null');if(saved?.code===r.code&&saved?.key===r.me)sessionStorage.removeItem('fs49-host-room')}catch{}}
  try{await r.client.removeAllChannels()}catch{}finally{r.client.realtime.disconnect()}
  if(!relay)document.getElementById('netBanner')?.remove();
 }
@@ -29,9 +29,12 @@ async function roomRegistry(roomCode,key,close=false){
  if(await response.json()!==true)throw Error('Salle non autorisée ou code déjà utilisé.');
 }
 async function lookupRoom(roomCode){
- const res=await fetch(MUSIC_CLOUD_URL+'/rest/v1/rpc/fs49_find_room',{method:'POST',headers:{apikey:MUSIC_CLOUD_KEY,'Content-Type':'application/json'},body:JSON.stringify({p_code:roomCode}),signal:AbortSignal.timeout(8000)});
- if(!res.ok)throw Error('Service des salles momentanément indisponible.');
- const key=await res.json();return typeof key==='string'&&/^[a-zA-Z0-9+/]{43}=$/.test(key)?key:null;
+ const controller=new AbortController(),timeout=setTimeout(()=>controller.abort(),8000);
+ try{
+  const res=await fetch(MUSIC_CLOUD_URL+'/rest/v1/rpc/fs49_find_room',{method:'POST',headers:{apikey:MUSIC_CLOUD_KEY,'Content-Type':'application/json'},body:JSON.stringify({p_code:roomCode}),signal:controller.signal});
+  if(!res.ok)throw Error('Service des salles momentanément indisponible.');
+  const key=await res.json();return typeof key==='string'&&/^[a-zA-Z0-9+/]{43}=$/.test(key)?key:null;
+ }finally{clearTimeout(timeout)}
 }
 // A room registry entry alone can survive a disconnected TV for a few minutes.
 // An encrypted challenge proves that the room's host is actually responsive.

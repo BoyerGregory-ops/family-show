@@ -99,7 +99,7 @@ async function loadPhotos(list){
  status('Vérification des photos intégrées…');
  const unavailable=new Set();
  await Promise.all(pending.map(async q=>{
-  try{const img=new Image();img.src=q.photo;await Promise.race([img.decode(),new Promise((_,reject)=>setTimeout(reject,4500))]);if(!img.naturalWidth)throw Error('missing');}
+  try{const img=new Image();await new Promise((resolve,reject)=>{let timer=setTimeout(()=>reject(Error('missing')),4500);img.onload=()=>{clearTimeout(timer);img.naturalWidth?resolve():reject(Error('missing'));};img.onerror=()=>{clearTimeout(timer);reject(Error('missing'));};img.src=q.photo;});}
   catch{unavailable.add(q)}
  }));
  for(let i=list.length-1;i>=0;i--)if(unavailable.has(list[i]))list.splice(i,1);

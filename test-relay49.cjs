@@ -13,7 +13,7 @@ function createEnv(role,code,url,storage){
  const shell={window:{addEventListener(){},nacl,supabase:{createClient(url,key,opts){const client=createClient(url,key,opts),channel=client.channel.bind(client);client.channel=(ignored,options)=>channel(topic,options);clients.push(client);return client;}}},nacl,
  document:{getElementById:id=>id==='app'?app:id==='status'?{set textContent(v){messages.push(v)}}:null,body:app,querySelectorAll:()=>[],createElement:()=>({setAttribute(){},style:{}})},
  localStorage:makeStorage(storage),sessionStorage:makeStorage(),location,history:{replaceState(_a,_b,href){location=new URL(href,location);shell.location=location;ctx.location=location}},
- setTimeout,clearTimeout,setInterval,clearInterval,crypto:webcrypto,navigator:{},performance,URL,URLSearchParams,AbortSignal,TextEncoder,TextDecoder,Uint8Array,atob,btoa,console,
+ setTimeout,clearTimeout,setInterval,clearInterval,crypto:webcrypto,navigator:{},performance,URL,URLSearchParams,AbortController,AbortSignal,TextEncoder,TextDecoder,Uint8Array,atob,btoa,console,
  fetch:async(_url,options)=>({ok:true,json:async()=>registry.get(JSON.parse(options.body).p_code)||null}),
  register:async(_code,key,close)=>{if(close){if(registry.get(_code)===key)registry.delete(_code)}else registry.set(_code,key)},
  };

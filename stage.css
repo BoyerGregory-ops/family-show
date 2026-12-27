@@ -113,3 +113,5 @@ body:has(.fs-board) #app {height:100dvh;overflow:hidden;}
 .qr canvas,.qr img{width:100%!important;height:auto!important;max-width:256px;max-height:256px;aspect-ratio:1;border:0!important;border-radius:0!important;image-rendering:pixelated;}
 @media (orientation:landscape) and (max-height:760px){.board-meta,.board-foot{font-size:clamp(12px,2.4vh,24px)}.board-foot button{padding:1vh 1vw;font-size:clamp(11px,2vh,17px)}.fs-board{padding:2vh 3vw;gap:1.4vh}.reading{padding:2.6vh 4vw}.reading h2{font-size:min(3.5vw,6.6vh)}.setup-card{max-height:calc(100dvh - 75px)}}
 @media (max-width:680px) and (orientation:portrait){.board-main.with-photo{grid-template-columns:1fr;grid-template-rows:38% 1fr}.board-main .answer{font-size:clamp(13px,3.8vw,22px)}.board-title h2{font-size:clamp(18px,5vw,30px)}}
+
+.mystery [hidden]{display:none!important;}
