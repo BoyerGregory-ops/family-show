@@ -8,12 +8,8 @@ async function openHost(mobile){
   if(!cloudSession){cloudHome();app.querySelector('h2').textContent='Organisateur · Connecte-toi puis reviens à l’accueil';return}
   await cloudAccessToken();
   if(role||new URLSearchParams(location.search).has('join'))return;
-  mobileName='';
-  if(mobile){
-   const value=prompt(tr('Ton prénom pour jouer','Twoje imię'))?.trim().slice(0,22);
-   if(!value)return;
-   mobileName=value;
-  }
+  mobileName='';resetSmartProfiles();
+  if(mobile){showMobileProfile();return}
   await hostStart();
  }catch(e){status(e.message||'Connexion impossible.')}
  finally{checkingHost=false}

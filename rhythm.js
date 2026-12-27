@@ -5,7 +5,7 @@ function roomIdentity(c){try{let k='family-player-'+c,v=localStorage.getItem(k);
 function saveName(c,n){try{localStorage.setItem('family-name-'+c,n)}catch{}}
 function storedName(c){try{return localStorage.getItem('family-name-'+c)||''}catch{return ''}}
 function kickList(ps){return '<details><summary>Gérer les inscriptions / Zarządzaj graczami</summary>'+ps.map(p=>'<div class="score"><span>'+esc(p.name)+'</span><button class="secondary" data-key="'+esc(p.id)+'" onclick="removeLobbyPlayer(this.dataset.key)">Retirer / Usuń</button></div>').join('')+'</details>'}
-function removeLobbyPlayer(key){if(room?.phase!=='lobby')return;let p=players.get(key);if(!p||!confirm('Retirer '+p.name+' ?'))return;sendTo(key,{type:'error',message:'Inscription retirée / Usunięto gracza'});players.delete(key);p.conn?.close();publish()}
+function removeLobbyPlayer(key){if(room?.phase!=='lobby')return;let p=players.get(key);if(!p||!confirm('Retirer '+p.name+' ?'))return;sendTo(key,{type:'error',message:'Inscription retirée / Usunięto gracza'});players.delete(key);roomProfiles.delete(key);p.conn?.close();publish()}
 function resetClock(){clearInterval(clockTimer);clockTimer=0;clockOffset=null;clockSamples=[];fallbackOffset=null;}
 function startClock(){clearInterval(clockTimer);const ping=()=>{if(role==='player')sendTo('host',{type:'clockPing',t:performance.now()})};ping();clockTimer=setInterval(ping,3000);}
 function acceptClock(m){const t=performance.now(),rtt=t-m.t;if(!Number.isFinite(rtt)||rtt<0||rtt>15000||!Number.isFinite(m.hostNow))return;clockSamples.push({rtt,offset:m.hostNow-(m.t+t)/2});clockSamples=clockSamples.slice(-8);clockOffset=[...clockSamples].sort((a,b)=>a.rtt-b.rtt)[0].offset;tick();}

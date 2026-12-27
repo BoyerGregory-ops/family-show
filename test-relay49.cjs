@@ -6,7 +6,7 @@ const {randomUUID,webcrypto}=require('node:crypto');
 global.self=global;global.importScripts=()=>{};global.location='https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.4/dist/umd/supabase.js';
 const {createClient}=require('./vendor/supabase.js'),nacl=require('./vendor/nacl-fast.min.js');
 const topic='fs49-qa-'+randomUUID(),registry=new Map(),clients=[];
-const files=['questions.js','questions-extra.js','humour.js','cinema.js','show.js','rhythm.js','spotlight.js','route.js','game.js','mission.js','relay.js','stage.js','duos.js','edition.js','photo-manifest.js','bank49.js'];
+const files=['questions.js','questions-extra.js','humour.js','cinema.js','show.js','rhythm.js','spotlight.js','route.js','game.js','mission.js','relay.js','stage.js','duos.js','edition.js','photo-manifest.js','bank49.js','smart.js'];
 const makeStorage=(map=new Map())=>({getItem:k=>map.get(k)||null,setItem:(k,v)=>map.set(k,String(v)),removeItem:k=>map.delete(k)});
 function createEnv(role,code,url,storage){
  let location=new URL(url),messages=[],app={innerHTML:'',classList:{add(){},remove(){},toggle(){}},querySelector(){return null},querySelectorAll(){return []},insertAdjacentHTML(){},style:{}};
@@ -36,9 +36,13 @@ const wait=async(f,label,ms=12000)=>{let end=Date.now()+ms;while(Date.now()<end)
  const alphaStore=new Map(),a=createEnv('player','ABCD23','https://example.test/?join=ABCD23#tv='+encodeURIComponent(key),alphaStore);
  const b=createEnv('player','ABCD23','https://example.test/?join=ZZZZ23#tv=OLD-KEY'); // manually chosen new code, old URL pin ignored
  a.ctx.lookupRoomKey=key;assert(await a.run("probeRoom('ABCD23',lookupRoomKey)"));
- await a.run("relayOpen('Alpha 😃')");await b.run("relayOpen('Beta')");
+ await a.run("relayOpen('Alpha 😃',{age:'teen',skill:'easy',themes:['football']})");await b.run("relayOpen('Beta')");
  await wait(()=>host.run('players.size===2')&&a.run('view?.phase==="lobby"')&&b.run('view?.phase==="lobby"'),'two independent guest joins');
  assert.equal(a.run("spokenText('Alpha 😃 est devant !')"),'Alpha est devant !');
+ assert.equal(host.run("roomProfiles.get([...players].find(([,p])=>p.name==='Alpha 😃')[0])?.age"),'teen');
+ assert(!a.run("JSON.stringify(view).includes('\"age\"')")&&!b.run("JSON.stringify(view).includes('\"age\"')"));
+ assert(![...alphaStore.values()].some(v=>String(v).includes('teen')));
+ console.log('PASS: profil facultatif transmis au seul organisateur, aucune tranche d’âge dans les états ni le stockage du joueur');
  console.log('PASS: QR pin, manual code with old invitation, real NaCl/Supabase host + 2 guests, emoji speech');
  const extras=Array.from({length:Number(process.env.FS49_LOAD||0)},(_,i)=>createEnv('player','ABCD23','https://example.test/?join=ABCD23#tv='+encodeURIComponent(key)));
  let t=Date.now();
@@ -56,9 +60,9 @@ const wait=async(f,label,ms=12000)=>{let end=Date.now()+ms;while(Date.now()<end)
  const oldId=a.run('playerId'),a2=createEnv('player','ABCD23','https://example.test/?join=ABCD23#tv='+encodeURIComponent(key),alphaStore);
  await a2.run("relayOpen('Alpha 😃')");
  await wait(()=>a2.run("view?.phase==='open'&&view.answered===true"),'reconnect same player preserves answer');
- assert.equal(a2.run('playerId'),oldId);assert.equal(host.run('players.size'),extras.length+2);
+ assert.equal(a2.run('playerId'),oldId);assert.equal(host.run("roomProfiles.get([...players].find(([,p])=>p.name==='Alpha 😃')[0])?.age"),'teen');assert.equal(host.run('players.size'),extras.length+2);
  console.log('PASS: reconnect same identity/score, no duplicate');
- await host.run('relayStop()');assert(!registry.has('ABCD23'));
+ await host.run('relayStop()');assert(!registry.has('ABCD23'));assert.equal(host.run('roomProfiles.size'),0);
  const stale=createEnv('player','ABCD23','https://example.test/?join=ABCD23#tv='+encodeURIComponent(key),alphaStore);await stale.run("relayOpen('Alpha')");
  assert.equal(stale.run('role'),'');assert.equal(stale.run('lastSeat()'),undefined);assert(stale.messages.some(x=>x.includes('plus ouverte')));
  console.log('PASS: closed room rejected, stale seat removed');

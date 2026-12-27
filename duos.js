@@ -102,7 +102,7 @@ async function resumeRoom(){
   if(!await probeRoom(r.code,key)){joinForm(storedName(r.code),'');status('La TV ne répond plus. Saisis le nouveau code ou demande un nouveau lien.');return}
   if(role)return;
   history.replaceState(null,'',location.pathname+'?join='+r.code+'#tv='+encodeURIComponent(key));
-  joinForm(storedName(r.code),r.code);joinStart();
+  joinForm(storedName(r.code),r.code);joinStart(true);
  }catch{status('Impossible de vérifier la salle. Réessaie ou saisis le nouveau code.')}
 }
 function restoreSeat(pid){

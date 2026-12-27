@@ -12,7 +12,7 @@ async function relayStop(){
  const r=relay;relay=null;
  if(!r)return;
  clearInterval(r.beat);clearInterval(r.registryBeat);clearTimeout(r.limit);clearTimeout(r.flush);clearTimeout(r.retryRegistry);
- if(r.registered){try{await roomRegistry(r.code,r.me,true);const saved=JSON.parse(sessionStorage.getItem('fs49-host-room')||'null');if(saved?.code===r.code&&saved?.key===r.me)sessionStorage.removeItem('fs49-host-room')}catch{}}
+ if(r.registered){resetSmartProfiles();try{await roomRegistry(r.code,r.me,true);const saved=JSON.parse(sessionStorage.getItem('fs49-host-room')||'null');if(saved?.code===r.code&&saved?.key===r.me)sessionStorage.removeItem('fs49-host-room')}catch{}}
  try{await r.client.removeAllChannels()}catch{}finally{r.client.realtime.disconnect()}
  if(!relay)document.getElementById('netBanner')?.remove();
 }
@@ -55,7 +55,7 @@ async function probeRoom(roomCode,target){
   channel.subscribe(st=>{if(st==='SUBSCRIBED'){ping();clearInterval(again);again=setInterval(ping,1100)}});
  });}finally{try{await client.removeAllChannels()}catch{}client.realtime.disconnect()}
 }
-async function relayOpen(name){
+async function relayOpen(name,profile){
  const tv=role==='host',keys=nacl.box.keyPair(),me=relay64(keys.publicKey);
  const requestedCode=code;
  let pinned=null;
@@ -107,7 +107,7 @@ async function relayOpen(name){
  function hello(){
   if(!target){emit({ask:true});return}
   link={open:true,send:m=>send(target,m),close(){this.open=false}};
-  send(target,{type:'join',identity:playerId,token,name});
+  send(target,{type:'join',identity:playerId,token,name,...(profile===undefined?{}:{profile:sanitizeProfile(profile)})});
  }
  function abort(message){
   if(relay!==r)return;

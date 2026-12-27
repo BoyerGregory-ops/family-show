@@ -10,7 +10,7 @@ const files = [
   'questions.js','questions-extra.js','bank49.js','edition.js',
   'photo-manifest.js','game.js','rhythm.js','humour.js','route.js','duos.js',
   'cinema.js','cinema.css','show.js','show.css','stage.js','stage.css',
-  'spotlight.js','spotlight.css','mission.js','mission.css','relay.js'
+  'spotlight.js','spotlight.css','mission.js','mission.css','relay.js','smart.js'
 ];
 fs.mkdirSync(out, { recursive: true });
 for (const name of files) fs.copyFileSync(path.join(root,name),path.join(out,name));
