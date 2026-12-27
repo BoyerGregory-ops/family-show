@@ -45,3 +45,21 @@ const duelQA=vm.runInContext(`
 console.log('Duels:',duelQA);
 assert(duelQA.soloNoDuels&&duelQA.teamModes&&duelQA.opposing&&duelQA.unavailable&&duelQA.fallback);
 console.log('PASS : duels uniquement en équipes, adversaires d’équipes différentes, repli QCM.');
+const customQA=vm.runInContext(`
+(()=>{
+ playedKeys.clear();demoMode=false;
+ const selected=new Set(['football','photo','stars']);
+ const a=customDeck(24,false,selected,true);a.forEach(rememberPlayed);
+ const b=customDeck(24,false,selected,true);
+ const types=Object.fromEntries(['football','photo','stars'].map(k=>[k,a.filter(q=>q.cat===k).length]));
+ const unique=[...a,...b].map(questionKey);
+ const mixedTeam=customDeck(50,true,new Set(['football','general']),true);
+ const mixedSolo=customDeck(50,false,new Set(['football','general']),true);
+ const one=customDeck(100,false,new Set(['photo']),false);
+ const none=customDeck(10,true,new Set(),true);
+ return {types,noOutside:[...a,...b].every(q=>selected.has(q.cat)),noRepeat:new Set(unique).size===unique.length,team:mixedTeam.some(q=>q.type==='duel'),solo:mixedSolo.every(q=>q.type!=='duel'),one:one.length,none:none.length};
+})()
+`,c);
+console.log('Custom:',customQA);
+assert(customQA.noOutside&&customQA.noRepeat&&customQA.team&&customQA.solo&&customQA.one===27&&customQA.none===0&&Object.values(customQA.types).every(x=>x===8));
+console.log('PASS : choix thématique, équilibre, historique et règle des duels.');

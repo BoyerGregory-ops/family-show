@@ -1,3 +1,41 @@
+const customThemeInfo={
+ general:['🧠','Culture générale','#57d8ff'],screen:['🎬','Cinéma et séries','#cc9aff'],
+ sport:['🏆','Sport','#82efa5'],football:['⚽','Football','#a4f07c'],
+ miss:['👑','Miss France','#ffbe71'],stars:['⭐','Stars','#ffdc78'],
+ generations:['🎙️','Générations et musique','#dda0ed'],noel:['🎄','Noël','#98e0bc'],
+ tf:['⚡','Vrai ou faux','#ffce62'],estimate:['🎯','Le juste chiffre','#ff9e7d'],
+ price:['🛍️','Le juste prix','#f5a3d8'],photo:['📷','Photos mystères','#83bfff'],
+ route:['🚦','Code de la route','#fcb864'],music:['🎵','Blind test MP3','#b7a3ff']
+};
+let customThemes=new Set(),customDuels=false;
+try{const saved=JSON.parse(localStorage.getItem('fs49-custom-themes')||'[]');if(Array.isArray(saved))customThemes=new Set(saved.filter(k=>Object.prototype.hasOwnProperty.call(customThemeInfo,k)));customDuels=localStorage.getItem('fs49-custom-duels')==='1'}catch{}
+function saveCustomThemes(){try{localStorage.setItem('fs49-custom-themes',JSON.stringify([...customThemes]));localStorage.setItem('fs49-custom-duels',customDuels?'1':'0')}catch{}}
+function customThemeCount(k){return k==='music'?selectedMusicTracks().length:k==='route'?roadQuiz.sets.flat().length:BANK.filter(q=>q.cat===k&&q.type!=='manual').length}
+function customThemeHTML(){
+ return Object.entries(customThemeInfo).map(([k,[icon,label,color]])=>`<label class="theme-tile ${customThemes.has(k)?'chosen-theme':''}" style="--theme-accent:${color}"><input type="checkbox" value="${k}" ${customThemes.has(k)?'checked':''} onchange="toggleCustomTheme(this.value,this.checked)"><span class="theme-icon">${icon}</span><span class="theme-copy"><strong>${label}</strong><small id="theme-count-${k}">${customThemeCount(k)} ${k==='music'?'morceaux':'questions'}</small></span><span class="theme-check" aria-hidden="true">✓</span></label>`).join('');
+}
+function toggleCustomTheme(k,checked){
+ if(!Object.prototype.hasOwnProperty.call(customThemeInfo,k))return;
+ if(checked)customThemes.add(k);else customThemes.delete(k);saveCustomThemes();syncMode();
+}
+function selectCustomThemes(all){
+ customThemes.clear();if(all)for(const k of Object.keys(customThemeInfo))if(k!=='music'||customThemeCount(k)>=4)customThemes.add(k);
+ saveCustomThemes();const box=$('themeTiles');if(box)box.innerHTML=customThemeHTML();syncMode();
+}
+function customSummary(){return [...customThemes].map(k=>customThemeInfo[k]?.[1]).filter(Boolean).join(' · ')}
+function customReady(){if(!customThemes.size)return 'Choisis au moins un thème.';if(customThemes.has('music')&&selectedMusicTracks().length<4)return 'Blind test : importe ou sélectionne au moins 4 morceaux, ou décoche ce thème.';return ''}
+function syncCustomThemes(){
+ const panel=$('customSettings'),mode=$('mode');if(!panel||!mode)return;
+ const active=mode.value==='custom';panel.hidden=!active;if(!active)return;
+ for(const k of Object.keys(customThemeInfo)){const n=$('theme-count-'+k);if(n)n.textContent=customThemeCount(k)+(k==='music'?' morceaux':' questions')}
+ for(const input of panel.querySelectorAll('#themeTiles input')){input.checked=customThemes.has(input.value);input.closest('label').classList.toggle('chosen-theme',input.checked)}
+ const duels=$('customDuelsWrap');duels.hidden=!room?.teamCount;if($('customDuels'))$('customDuels').checked=customDuels&&!!room?.teamCount;
+ const available=[...customThemes].reduce((n,k)=>n+customThemeCount(k),0),requested=Number($('length').value);
+ const problem=customReady();
+ $('themeSummary').textContent=problem||customThemes.size+' thème(s) · '+available+' éléments disponibles'+(requested>available?' · Partie limitée au nombre de questions disponibles.':'');
+ $('themeSummary').classList.toggle('theme-warning',!!problem||requested>available);
+ if(lobbyStep===2&&$('forward'))$('forward').disabled=!!problem;
+}
 let lobbyStep=0;
 const stepNames=['Joueurs','Équipes','Jeu','Départ'];
 function syncMode(){
@@ -6,13 +44,15 @@ function syncMode(){
  $('escapeSettings').hidden=!mission;
  $('length').parentElement.hidden=mission;
  $('speed').parentElement.hidden=mission;
- $('musicSettings').hidden=!(isLibraryMode(v)||v==='mix');
+ $('musicSettings').hidden=!(isLibraryMode(v)||v==='mix'||v==='custom'&&customThemes.has('music'));
+ syncCustomThemes();if(lobbyStep===2&&$('forward')&&v!=='custom')$('forward').disabled=false;
 }
 function stepTo(i,restoring=false){
  if(!$('steps')||i<0||i>3)return;
  if(!restoring){
   if(i>1&&!teamReady())i=1;
   if(i===3&&![...players.values()].some(p=>p.online))i=0;
+  if(i===3&&$('mode').value==='custom'&&customReady()){status(customReady());return}
   if(i===3&&isLibraryMode($('mode').value)&&selectedMusicTracks().length<Math.max(4,+$('length').value)){
    $('musicSettings').querySelector('details').open=true;refreshTrackChoice(true);return;
   }
@@ -23,10 +63,10 @@ function stepTo(i,restoring=false){
  document.querySelectorAll('[data-step]').forEach(p=>p.hidden=Number(p.dataset.step)!==i);
  $('previous').hidden=i===0;$('forward').hidden=i===3;$('launch').hidden=i!==3;
  $('forward').textContent=['Valider les joueurs →','Valider les équipes →','Valider le jeu →'][i]||'';
- $('forward').disabled=i===1&&!teamReady();
+ $('forward').disabled=i===1&&!teamReady()||i===2&&$('mode').value==='custom'&&!!customReady();
  if(i===3){
   const describe=id=>esc($(id).selectedOptions[0]?.textContent);
-  const scope=$('mode').value==='escape'?describe('mission-id')+' · '+describe('mission-minutes'):describe('mode')+' · '+describe('length')+' questions · '+describe('speed');
+  const scope=$('mode').value==='escape'?describe('mission-id')+' · '+describe('mission-minutes'):describe('mode')+' · '+describe('length')+' questions · '+describe('speed')+($('mode').value==='custom'?'<div class="recap-themes">'+esc(customSummary())+'</div>':'');
   $('recap').innerHTML='<strong>'+scope+'</strong><br>'+[...players.values()].filter(p=>p.online).length+' joueur(s) · '+(room.teamCount?room.teamCount+' équipes':'Individuel');
   if($('launch').disabled)status('Vérifie les joueurs connectés et les équipes avant le départ.');
  }
@@ -71,7 +111,7 @@ function renderBoard(){
  const detail=s.duel?.length?s.duel.map(id=>esc(players.get(id)?.name)).join(' vs '):q.cat==='route'?'🚦 Code de la route':category(q,true);
  const fastest=winner&&s.firstCorrectMs!=null?' · '+(s.firstCorrectMs/1000).toFixed(2).replace('.',',')+' s':'';
  const next=result?`<button class="secondary" onclick="togglePause()">${paused?'▶ Reprendre':'Ⅱ Pause'}</button>`:'';
- app.innerHTML=`<section class="fs-board">
+ app.innerHTML=`<section class="fs-board" style="--round-progress:${Math.min(100,s.round/s.total*100)}%">
   <div class="board-meta"><strong>${demoMode?'DÉMO · ':''}${s.round} / ${s.total}　${detail}</strong><span>${levelLabel(q,true)} · ${q.type==='duel'?150:100} pts max</span><span id="timer"></span></div>
   <div class="board-title">${questionTitle(q,true)}</div>
   <div class="board-main ${q.photo?'with-photo':''}">${photo(q)}${choices}</div>

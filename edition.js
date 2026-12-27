@@ -71,7 +71,20 @@ function rotation(pool){
  }
  return result.concat(old);
 }
+// Each selected theme is represented once per cycle when enough fresh questions exist.
+function customDeck(n,canDuel,themes=customThemes,withDuels=customDuels){
+ const valid=[...new Set(themes)].filter(k=>Object.prototype.hasOwnProperty.call(customThemeInfo,k));
+ const groups=valid.map(k=>rotation(k==='route'?roadQuiz.sets.flat():k==='music'?customTracks:BANK.filter(q=>q.cat===k&&q.type!=='manual')));
+ const seen=new Set(),fresh=[],old=[],rank=new Map([...playedKeys].map((k,i)=>[k,i]));
+ for(const group of groups){const q=[];for(const item of group){const key=questionKey(item);if(seen.has(key))continue;seen.add(key);if(!demoMode&&rank.has(key))old.push(item);else q.push(item)}fresh.push(q)}
+ const out=[];
+ while(out.length<n&&fresh.some(g=>g.length)){const order=shuffle([...fresh.keys()]);for(const i of order){if(out.length>=n)break;if(fresh[i].length)out.push(fresh[i].shift());}}
+ old.sort((a,b)=>rank.get(questionKey(a))-rank.get(questionKey(b)));
+ out.push(...old.slice(0,Math.max(0,n-out.length)));
+ let eligible=0;return priceRounds(out.map(q=>{if(canDuel&&withDuels&&q.type==='quiz'&&!['price','route'].includes(q.cat)&&++eligible%7===0)q={...q,type:'duel',cat:'duel',historyKey:questionKey(q)};return prepared(q)}));
+}
 buildDeck=function(mode,n,canDuel){
+ if(mode==='custom')return customDeck(n,canDuel);
  if(mode==='route')return rotation(roadQuiz.sets.flat()).slice(0,40).map(prepared);
  if(mode==='melodies')return rotation(BANK.filter(q=>q.notes)).slice(0,n).map(prepared);
  if(isLibraryMode(mode))return rotation(customTracks).slice(0,n).map(prepared);

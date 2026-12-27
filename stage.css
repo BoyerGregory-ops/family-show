@@ -124,3 +124,60 @@ body:has(.fs-board) #app {height:100dvh;overflow:hidden;}
 @media (max-width:680px) and (orientation:portrait){.board-main.with-photo{grid-template-columns:1fr;grid-template-rows:38% 1fr}.board-main .answer{font-size:clamp(13px,3.8vw,22px)}.board-title h2{font-size:clamp(18px,5vw,30px)}}
 
 .mystery [hidden]{display:none!important;}
+
+/* R4 – modern show identity, responsive and readable at TV viewing distance. */
+:root{--stage-gold:#ffcf70;--stage-dark:#0c1327;--stage-line:#ffffff24}
+body{background:radial-gradient(ellipse at 12% 0%,#57326380 0,transparent 50%),radial-gradient(ellipse at 87% 90%,#115d708a 0,transparent 52%),#0c1327}
+.hero{background:linear-gradient(145deg,#17223cfa,#18223ccf 45%,#202441e8);border:1px solid #ffffff24;box-shadow:0 24px 80px #06102590}
+.hero h1{letter-spacing:-.055em;font-weight:900;text-shadow:0 5px 35px #0b132975}
+.hero .big{border-radius:17px;box-shadow:0 5px 20px #0002}
+.setup-card{background:linear-gradient(150deg,#162039f5,#1e2949e8);border:1px solid #ffffff22;box-shadow:0 18px 70px #080f2780}
+#steps{border-bottom-color:#94a9d92f}
+#steps button.now{background:linear-gradient(130deg,#ffce6b25,#ffce6b0c);border-radius:12px}
+.custom-settings{margin:18px 0 8px;padding:16px;border:1px solid #ffffff20;background:linear-gradient(160deg,#13213c,#202947);border-radius:18px}
+.theme-heading{display:flex;align-items:flex-start;justify-content:space-between;gap:14px;flex-wrap:wrap}
+.theme-heading h3{margin:0;color:#ffdc91;font-weight:850;font-size:clamp(20px,3vw,29px)}
+.theme-heading p{margin:7px 0 12px;color:#cbd6ef;font-size:14px;max-width:45em}
+.theme-tools{display:flex;gap:7px;flex-wrap:wrap}
+.theme-tools button{font-size:13px;padding:9px 13px;min-height:36px}
+.theme-tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}
+.theme-tile{position:relative;display:flex;align-items:center;gap:10px;min-height:78px;border:1px solid #ffffff22;background:linear-gradient(135deg,#ffffff0a,#ffffff03);border-radius:13px;padding:10px;cursor:pointer;margin:0!important;transition:border-color .15s,background .15s;min-width:0}
+.theme-tile.chosen-theme{border-color:var(--theme-accent);background:linear-gradient(135deg,color-mix(in srgb,var(--theme-accent) 18%,#13213c),#1a2542);box-shadow:inset 3px 0 var(--theme-accent)}
+.theme-tile input{position:absolute;opacity:0;width:1px;height:1px;left:0;top:0}
+.theme-tile:focus-within{outline:2px solid #fff;outline-offset:3px}
+.theme-icon{display:grid;place-items:center;flex:none;width:40px;height:40px;background:#ffffff0b;border-radius:12px;font-size:27px}
+.theme-copy{display:grid;gap:4px;flex:1;min-width:0}
+.theme-copy strong{font-size:14px;color:#f5f7ff;line-height:1.13}
+.theme-copy small{color:#bbc9e2;font-size:12px}
+.theme-check{flex:none;width:21px;height:21px;border-radius:7px;display:grid;place-items:center;border:1px solid #8a9ab8;color:transparent;font-size:14px;font-weight:900}
+.chosen-theme .theme-check{background:var(--theme-accent);color:#112039;border-color:transparent}
+.theme-summary{font-size:14px;color:#9be7ce;margin:14px 0 0;font-weight:750}
+.theme-warning{color:#ffdc91}
+.custom-duel{display:flex;align-items:center;gap:9px;margin:12px 0 0!important;font-size:15px}
+.custom-duel input{width:20px;height:20px}
+.recap-themes{margin-top:7px;font-size:.95em;color:#e3eaf9}
+body:has(.fs-board,.reading){background:radial-gradient(ellipse at 2% 5%,#5237789c,transparent 50%),radial-gradient(ellipse at 95% 100%,#1b707ba3,transparent 52%),#0a1429}
+.fs-board{isolation:isolate;}
+.board-meta{position:relative;padding-inline:1vw;padding-bottom:.6vh;border-bottom:1px solid #ffffff26;color:#dbe8ff}
+.board-meta::after{content:"";position:absolute;left:0;bottom:-1px;width:var(--round-progress,0%);height:3px;background:linear-gradient(90deg,#ffbf5b,#ffe0a2);border-radius:4px;box-shadow:0 0 15px #ffd36e8a}
+.board-meta strong{font-size:1.05em;color:#ffdf91}
+.board-meta #timer{font-variant-numeric:tabular-nums;color:#ffe5a7}
+.board-title,.value-card{background:linear-gradient(140deg,#1c3252f0,#203653a0 60%,#15545aab);border:1px solid #91c6ee4a;box-shadow:inset 0 1px #ffffff18,0 6px 26px #060e253d}
+.board-title h2{color:#fbfcff;text-shadow:0 3px 14px #0816328a}
+.board-title .translation{color:#b9d1ef}
+.board-main .answer{--answer-tone:#87c8ff;position:relative;display:flex;flex-direction:column;justify-content:center;text-align:left;background:linear-gradient(130deg,color-mix(in srgb,var(--answer-tone) 15%,#132039),#14243e);border:1px solid color-mix(in srgb,var(--answer-tone) 55%,#263349);box-shadow:inset 0 1px #ffffff22,0 7px 22px #050e2345;padding-left:clamp(46px,6.6vw,120px)}
+.board-main .answer:nth-child(1){--answer-tone:#65e8c8}
+.board-main .answer:nth-child(2){--answer-tone:#83b9fc}
+.board-main .answer:nth-child(3){--answer-tone:#ffd276}
+.board-main .answer:nth-child(4){--answer-tone:#e5a5f4}
+.board-main .answer b{position:absolute;top:50%;left:clamp(9px,1.3vw,24px);transform:translateY(-50%);display:grid;place-items:center;width:clamp(30px,min(3.9vw,6.5vh),76px);height:clamp(30px,min(3.9vw,6.5vh),76px);border-radius:clamp(8px,1.1vw,18px);background:var(--answer-tone);color:#10213a;font-weight:950;margin:0}
+.board-main .answer small{margin-left:0;color:#cbd8ef}
+.board-main .answer.correct{--answer-tone:#86f1ad;background:linear-gradient(130deg,#245b45,#1d423b);border:2px solid #86f1ad;box-shadow:0 0 20px #75e8b140}
+.board-main .answer.wrong{--answer-tone:#ffa0a7;background:#612b3c;border-color:#ffa0a7}
+.board-main .answer.correct b{color:#153728}
+.board-main .mystery{background:#071225;border:1px solid #ffffff20;border-radius:2.4vh;padding:clamp(3px,.7vh,10px)}
+.board-main .photo{border-radius:1.7vh}
+.board-foot{background:#0d192cb3;border:1px solid #ffffff15;border-radius:1.5vh;padding:0 1vw}
+@media(max-width:760px){.theme-tiles{grid-template-columns:repeat(2,minmax(0,1fr))}.theme-tile{padding:9px;min-height:72px}.theme-icon{width:33px;height:33px;font-size:22px}.theme-copy strong{font-size:13px}.custom-settings{padding:11px}}
+@media(max-width:400px){.theme-tiles{grid-template-columns:1fr}}
+@media(max-width:680px) and (orientation:portrait){.board-main .answer{padding-left:43px}.board-main .answer b{width:27px;height:27px;left:8px}.board-foot{padding-inline:4px}}
