@@ -91,3 +91,25 @@ body:has(.fs-board) .spot-live .spot-meta{font-size:min(1.3vw,2.4vh);white-space
 @media(max-width:680px){body:has(.fs-board) .winner-spot.spot-live{display:none}}
 
 .mystery {display:flex;flex-direction:column;justify-content:center;min-height:0;gap:6px;max-width:100%}.mystery .photo{width:100%;object-fit:contain;max-height:42vh}.mystery a{font-size:.72rem;color:inherit;text-align:center}.player .mystery .photo{max-height:30vh}
+
+/* Overscan-safe TV layout: flexible question and answers, no fixed content height. */
+body:has(.fs-board,.reading) {overflow:hidden;height:100dvh;}
+body:has(.fs-board,.reading) main {width:100%;max-width:none!important;margin:0;padding:0;}
+body:has(.fs-board) #app {height:100dvh;overflow:hidden;}
+.fs-board{height:100dvh;padding:2.6vh 3.2vw;grid-template-rows:minmax(5vh,auto) minmax(0,.82fr) minmax(0,1.82fr) minmax(5vh,auto);gap:1.55vh;}
+.board-meta,.board-foot{min-height:0;gap:clamp(6px,1vw,20px)}
+.board-meta strong,.board-foot strong,.leaders{min-width:0;flex-shrink:1}
+.board-meta #timer,.board-foot button{flex-shrink:0}
+.board-title,.board-main,.board-main .answer,.board-main .options{overflow:hidden;}
+.board-title h2{max-height:100%;font-size:clamp(18px,min(3.55vw,5.8vh),72px);line-height:1.14;}
+.board-title .translation{font-size:.60em;}
+.board-main .answer{font-size:clamp(16px,min(2.65vw,4.35vh),52px);padding:clamp(7px,1.1vh,18px) clamp(10px,1.7vw,34px);line-height:1.15;}
+.board-main .answer small{line-height:1.12;margin-top:.25em;margin-left:1.6em;}
+.board-main.with-photo{grid-template-columns:minmax(0,33%) minmax(0,1fr);}
+.board-main .mystery{min-width:0;min-height:0;overflow:hidden;margin:0;}
+.board-main .mystery .photo{flex:1 1 0;min-height:0;max-height:100%;height:auto;width:100%;margin:0;object-fit:contain}
+.board-main .photo-credit{flex:0 0 auto;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;display:block;font-size:clamp(10px,1.3vh,17px)}
+.qr{width:min(280px,100%);height:auto;min-height:0;aspect-ratio:1;background:#fff;padding:12px;border-radius:4px;box-shadow:none;display:flex;align-items:center;justify-content:center;overflow:hidden;}
+.qr canvas,.qr img{width:100%!important;height:auto!important;max-width:256px;max-height:256px;aspect-ratio:1;border:0!important;border-radius:0!important;image-rendering:pixelated;}
+@media (orientation:landscape) and (max-height:760px){.board-meta,.board-foot{font-size:clamp(12px,2.4vh,24px)}.board-foot button{padding:1vh 1vw;font-size:clamp(11px,2vh,17px)}.fs-board{padding:2vh 3vw;gap:1.4vh}.reading{padding:2.6vh 4vw}.reading h2{font-size:min(3.5vw,6.6vh)}.setup-card{max-height:calc(100dvh - 75px)}}
+@media (max-width:680px) and (orientation:portrait){.board-main.with-photo{grid-template-columns:1fr;grid-template-rows:38% 1fr}.board-main .answer{font-size:clamp(13px,3.8vw,22px)}.board-title h2{font-size:clamp(18px,5vw,30px)}}

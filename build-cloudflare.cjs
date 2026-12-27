@@ -8,14 +8,16 @@ const files = [
   'index.html','recuperation.html','recuperation.js',
   'family-icon.svg','manifest.webmanifest','service-worker.js',
   'questions.js','questions-extra.js','bank49.js','edition.js',
-  'game.js','rhythm.js','humour.js','route.js','duos.js',
+  'photo-manifest.js','game.js','rhythm.js','humour.js','route.js','duos.js',
   'cinema.js','cinema.css','show.js','show.css','stage.js','stage.css',
   'spotlight.js','spotlight.css','mission.js','mission.css','relay.js'
 ];
 fs.mkdirSync(out, { recursive: true });
 for (const name of files) fs.copyFileSync(path.join(root,name),path.join(out,name));
-const photos = ['cat.jpg','astronaut.jpg','camera.jpg','clock.jpg','coffee.jpg','rocket.jpg','space.jpg'];
+const photos = ['cat.jpg','astronaut.jpg','camera.jpg','clock.jpg','coffee.jpg','rocket.jpg','space.jpg',...fs.readdirSync(path.join(root,'photos')).filter(f=>/^mystery-[a-z0-9-]+\.jpg$/.test(f))];
 fs.mkdirSync(path.join(out,'photos'),{recursive:true});
 for (const name of photos) fs.copyFileSync(path.join(root,'photos',name),path.join(out,'photos',name));
+fs.mkdirSync(path.join(out,'vendor'),{recursive:true});for(const name of ['qrcode.min.js','nacl-fast.min.js','supabase.js','peerjs.min.js','LICENSES.txt'])if(fs.existsSync(path.join(root,'vendor',name)))fs.copyFileSync(path.join(root,'vendor',name),path.join(out,'vendor',name));
 fs.writeFileSync(path.join(out,'_headers'),'/service-worker.js\n  Cache-Control: no-cache\n/index.html\n  Cache-Control: no-cache\n');
 console.log('Family Show 4.9: '+(files.length+photos.length)+' fichiers du jeu prêts dans dist/');
+

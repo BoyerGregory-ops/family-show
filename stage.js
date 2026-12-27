@@ -103,7 +103,7 @@ function fitBoard(){
   const target=node.querySelector('h2')||node;
   target.style.fontSize='';
   let size=parseFloat(getComputedStyle(target).fontSize);
-  while(size>14&&(node.scrollHeight>node.clientHeight+1||node.scrollWidth>node.clientWidth+1)){
+  while(size>14&&(node.scrollHeight>node.clientHeight+1||node.scrollWidth>node.clientWidth+1||(target!==node&&(target.scrollHeight>node.clientHeight-12||target.scrollWidth>node.clientWidth-12)))){
    size-=1;target.style.fontSize=size+'px';
   }
  }

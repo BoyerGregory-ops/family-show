@@ -94,36 +94,24 @@ buildDeck=function(mode,n,canDuel){
  return priceRounds(out.concat(old.slice(0,Math.max(0,n-out.length))).map(prepared));
 };
 for(let i=BANK.length-1;i>=0;i--)if(BANK[i].cat==='photo')BANK.splice(i,1);
-const photoCache=new Map();
 async function loadPhotos(list){
- const pending=list.filter(q=>q.type==='photo');
- if(!pending.length)return;
- status('Préparation des photos…');
- async function worker(){
-  while(pending.length){
-   const q=pending.shift(),name=q.photo;
-   q.photo='';
-   try{
-    if(!photoCache.has(name)){
-     const r=await fetch('https://en.wikipedia.org/api/rest_v1/page/summary/'+encodeURIComponent(name),{referrerPolicy:'no-referrer',signal:AbortSignal.timeout(3500)});
-     const url=(await r.json()).thumbnail?.source;
-     if(!url?.startsWith('https://upload.wikimedia.org/'))continue;
-     const img=new Image();img.referrerPolicy='no-referrer';img.src=url;
-     await Promise.race([img.decode(),new Promise((_,reject)=>setTimeout(reject,3000))]);
-     photoCache.set(name,url);
-    }
-    q.photo=photoCache.get(name);
-   }catch{}
-  }
- }
- await Promise.all(Array.from({length:4},worker));
- status('');
+ const pending=list.filter(q=>q.type==='photo');if(!pending.length)return;
+ status('Vérification des photos intégrées…');
+ const unavailable=new Set();
+ await Promise.all(pending.map(async q=>{
+  try{const img=new Image();img.src=q.photo;await Promise.race([img.decode(),new Promise((_,reject)=>setTimeout(reject,4500))]);if(!img.naturalWidth)throw Error('missing');}
+  catch{unavailable.add(q)}
+ }));
+ for(let i=list.length-1;i>=0;i--)if(unavailable.has(list[i]))list.splice(i,1);
+ status(unavailable.size?'Photos manquantes retirées de cette partie.':'');
+}
+function mysteryCredit(path){
+ return Object.values(MYSTERY_PHOTOS).find(m=>'photos/'+m.file===path);
 }
 function photo(q){
  if(q.type!=='photo')return '';
- const hint='<div class="notice">'+esc(q.hint?.[lang==='pl'?1:0]||'Indice')+'</div>';
- if(!q.photo?.startsWith('https://upload.wikimedia.org/'))return hint;
- const reveal=q.correct!=null;
- const parts=q.photo.split('/');const file=decodeURIComponent(parts.includes('thumb')?parts.at(-2):parts.at(-1));
- return '<div class="mystery"><img referrerpolicy="no-referrer" class="photo" style="'+((role==='host'?room?.phase:view?.phase)==='reading'?'filter:blur(16px)':'')+'" alt="Photo mystère" src="'+esc(q.photo)+'" onerror="this.hidden=true;this.nextElementSibling.hidden=false"><div hidden>'+hint+'</div>'+(reveal?'<a target="_blank" rel="noopener noreferrer" href="https://en.wikipedia.org/wiki/File:'+encodeURIComponent(file)+'">Photo · crédits et licence</a>':'')+'</div>';
+ const m=mysteryCredit(q.photo);if(!m)return '<p class="notice">Photo indisponible.</p>';
+ const reveal=q.correct!=null&&(role==='host'?room?.phase:view?.phase)==='reveal';
+ const author=esc(m.author.replace(/\s+/g,' ')),credit=reveal?'<small class="photo-credit"><a target="_blank" rel="noopener noreferrer" href="'+esc(m.source)+'">'+author+' · '+esc(m.license)+'</a>'+(m.licenseUrl?' · <a target="_blank" rel="noopener noreferrer" href="'+esc(m.licenseUrl)+'">Licence</a>':'')+' · image redimensionnée</small>':'';
+ return '<div class="mystery"><img class="photo" style="'+((role==='host'?room?.phase:view?.phase)==='reading'?'filter:blur(16px)':'')+'" alt="Photo mystère" src="'+esc(q.photo)+'" onerror="this.hidden=true;this.nextElementSibling.hidden=false"><div class="notice" hidden>Photo non chargée sur cet appareil. Regarde la TV.</div>'+credit+'</div>';
 }

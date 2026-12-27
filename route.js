@@ -176,6 +176,7 @@ async function refreshFamily(btn){
  if(role==='host'&&room&&room.phase!=='end'&&!confirm('Actualiser fermera cette salle pour tout le monde. Continuer ?'))return;
  if(role==='player'&&view&&view.phase!=='end'&&!confirm('Tu devras rejoindre la salle à nouveau. Actualiser ?'))return;
  btn.disabled=true;btn.textContent='Actualisation…';
+ if(role==='host'&&relay)await relayStop();
  try{
   const reg=await navigator.serviceWorker?.getRegistration();
   if(reg)await Promise.race([reg.update(),new Promise(resolve=>setTimeout(resolve,2500))]);

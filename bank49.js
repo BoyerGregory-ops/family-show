@@ -217,34 +217,39 @@ Quel personnage dépose les cadeaux en Italie le jour de l'Épiphanie ?|Kto przy
 Quelle pâtisserie de fête est typiquement alsacienne ?|Które świąteczne ciastko jest typowe dla Alzacji?|Bredele~Bredele|Pastel de nata~Pastel de nata|Baklava~Baklawa|Cannoli~Cannoli
 Comment s'appelle le réveillon de Noël en Pologne ?|Jak nazywa się wieczór przed Bożym Narodzeniem w Polsce?|Wigilia~Wigilia|Dożynki~Dożynki|Andrzejki~Andrzejki|Majówka~Majówka
 Quel arbre est traditionnellement décoré à Noël ?|Jakie drzewo tradycyjnie ozdabia się w święta?|Sapin~Choinka|Palmier~Palma|Chêne~Dąb|Bouleau~Brzoza`);
-facts('football','Dans quelle ville se trouve le club % ?','W którym mieście jest klub %?',`
-RC Lens|RC Lens|Lens
-LOSC|LOSC|Lille
-Olympique de Marseille|Olympique Marsylia|Marseille|Marsylia
-Olympique lyonnais|Olympique Lyon|Lyon
-FC Nantes|FC Nantes|Nantes
-Stade rennais|Stade Rennais|Rennes
-En Avant Guingamp|En Avant Guingamp|Guingamp
-Stade brestois|Stade Brestois|Brest
-AJ Auxerre|AJ Auxerre|Auxerre
-FC Metz|FC Metz|Metz
-AS Saint-Étienne|AS Saint-Étienne|Saint-Étienne
-FC Lorient|FC Lorient|Lorient
-Real Madrid|Real Madryt|Madrid|Madryt
-FC Barcelone|FC Barcelona|Barcelone|Barcelona
-Juventus|Juventus|Turin|Turyn
-AC Milan|AC Milan|Milan|Mediolan
-Bayern Munich|Bayern Monachium|Munich|Monachium
-Borussia Dortmund|Borussia Dortmund|Dortmund
-Ajax|Ajax|Amsterdam
-Benfica|Benfica|Lisbonne|Lizbona
-FC Porto|FC Porto|Porto
-Celtic|Celtic|Glasgow
-Arsenal|Arsenal|Londres|Londyn
-Liverpool FC|Liverpool FC|Liverpool
-Manchester City|Manchester City|Manchester
-Boca Juniors|Boca Juniors|Buenos Aires
-`);
+// Varied football culture: no question repeats the city already in a club's name.
+batch('quiz','football',`Quel stade mythique accueille les matchs à domicile du RC Lens ?|Na którym stadionie RC Lens rozgrywa mecze domowe?|Bollaert-Delelis~Bollaert-Delelis|Pierre-Mauroy~Pierre-Mauroy|Beaujoire~Beaujoire|Geoffroy-Guichard~Geoffroy-Guichard
+Quel club a remporté la Ligue des champions en 1993 ?|Który klub wygrał Ligę Mistrzów w 1993 roku?|Olympique de Marseille~Olympique Marsylia|AC Milan~AC Milan|FC Barcelone~FC Barcelona|Ajax~Ajax
+Quel défenseur a marqué l'unique but de la finale européenne de 1993 ?|Który obrońca strzelił jedynego gola w finale europejskim w 1993 roku?|Basile Boli~Basile Boli|Laurent Blanc~Laurent Blanc|Marcel Desailly~Marcel Desailly|Lilian Thuram~Lilian Thuram
+Quel club était mené 3-0 à la mi-temps de la finale de Ligue des champions 2005, avant de gagner ?|Który klub przegrywał 0:3 do przerwy finału LM 2005, a potem wygrał?|Liverpool~Liverpool|Chelsea~Chelsea|Juventus~Juventus|FC Porto~FC Porto
+Quel club a gagné la finale européenne de 1999 avec deux buts dans le temps additionnel ?|Który klub wygrał finał LM 1999, strzelając dwa gole w doliczonym czasie?|Manchester United~Manchester United|Bayern Munich~Bayern Monachium|Real Madrid~Real Madryt|Arsenal~Arsenal
+Quel club portugais José Mourinho a-t-il conduit au titre européen en 2004 ?|Który portugalski klub José Mourinho poprowadził do triumfu w LM 2004?|FC Porto~FC Porto|Benfica~Benfica|Sporting CP~Sporting CP|Braga~Braga
+Quel club anglais a remporté la finale de la Ligue des champions 2012 à Munich ?|Który angielski klub wygrał finał LM 2012 w Monachium?|Chelsea~Chelsea|Arsenal~Arsenal|Liverpool~Liverpool|Manchester United~Manchester United
+Quel club a réalisé un triplé championnat, coupe nationale et Ligue des champions en 2023 ?|Który klub w 2023 roku zdobył mistrzostwo, krajowy puchar i Ligę Mistrzów?|Manchester City~Manchester City|Liverpool~Liverpool|Arsenal~Arsenal|Tottenham~Tottenham
+Qui était l'entraîneur de l'équipe de France championne du monde en 1998 ?|Kto był trenerem mistrzów świata z Francji w 1998 roku?|Aimé Jacquet~Aimé Jacquet|Roger Lemerre~Roger Lemerre|Didier Deschamps~Didier Deschamps|Raymond Domenech~Raymond Domenech
+Qui a inscrit le troisième but français lors de la finale du Mondial 1998 ?|Kto strzelił trzeciego gola Francji w finale mundialu 1998?|Emmanuel Petit~Emmanuel Petit|Youri Djorkaeff~Youri Djorkaeff|Thierry Henry~Thierry Henry|Christophe Dugarry~Christophe Dugarry
+Quel pays a remporté la première Coupe du monde masculine, en 1930 ?|Który kraj wygrał pierwsze mistrzostwa świata w 1930 roku?|Uruguay~Urugwaj|Argentine~Argentyna|Brésil~Brazylia|Italie~Włochy
+Quel pays a organisé la Coupe du monde masculine de 2010 ?|Który kraj zorganizował mundial 2010?|Afrique du Sud~Republika Południowej Afryki|Allemagne~Niemcy|Brésil~Brazylia|Russie~Rosja
+Quel joueur a marqué le but décisif de la finale du Mondial 2010 ?|Kto strzelił zwycięskiego gola w finale mundialu 2010?|Andrés Iniesta~Andrés Iniesta|David Villa~David Villa|Xavi~Xavi|Fernando Torres~Fernando Torres
+Quel joueur a inscrit le but décisif de la finale du Mondial 2014 ?|Kto strzelił zwycięskiego gola w finale mundialu 2014?|Mario Götze~Mario Götze|Thomas Müller~Thomas Müller|Miroslav Klose~Miroslav Klose|Mesut Özil~Mesut Özil
+Quel pays a remporté l'Euro 2004 à la surprise générale ?|Który kraj niespodziewanie wygrał Euro 2004?|Grèce~Grecja|Portugal~Portugalia|France~Francja|Espagne~Hiszpania
+Qui a marqué le but en or de la finale de l'Euro 2000 ?|Kto strzelił złotego gola w finale Euro 2000?|David Trezeguet~David Trezeguet|Sylvain Wiltord~Sylvain Wiltord|Zinédine Zidane~Zinédine Zidane|Thierry Henry~Thierry Henry
+Quel pays a remporté l'Euro masculin 2016 ?|Który kraj wygrał Euro 2016?|Portugal~Portugalia|France~Francja|Allemagne~Niemcy|Belgique~Belgia
+Quel club français a gagné la Coupe de France masculine en 2002 ?|Który francuski klub zdobył Puchar Francji w 2002 roku?|FC Lorient~FC Lorient|SC Bastia~SC Bastia|FC Nantes~FC Nantes|AS Monaco~AS Monaco
+Quel club a gagné la Coupe de France 2014 en battant Rennes en finale ?|Który klub zdobył Puchar Francji 2014, pokonując Rennes?|En Avant Guingamp~En Avant Guingamp|FC Nantes~FC Nantes|RC Lens~RC Lens|FC Lorient~FC Lorient
+Quel club a été champion de France de Ligue 1 en 2020-2021 ?|Który klub wygrał Ligue 1 w sezonie 2020-2021?|LOSC~LOSC|Paris Saint-Germain~Paris Saint-Germain|Olympique lyonnais~Olympique Lyon|AS Monaco~AS Monaco
+Quel club surnomme-t-on les Verts dans le championnat français ?|Który francuski klub nazywany jest Zielonymi?|AS Saint-Étienne~AS Saint-Étienne|FC Nantes~FC Nantes|RC Lens~RC Lens|Toulouse FC~Toulouse FC
+Quel club est surnommé les Gunners ?|Który klub nosi przydomek Kanonierzy?|Arsenal~Arsenal|Chelsea~Chelsea|Everton~Everton|Aston Villa~Aston Villa
+Quel club est surnommé la Vieille Dame ?|Który klub nosi przydomek Stara Dama?|Juventus~Juventus|Inter Milan~Inter Mediolan|AS Rome~AS Roma|Naples~Napoli
+Quel club espagnol joue historiquement au stade Santiago-Bernabéu ?|Który hiszpański klub gra na Santiago Bernabéu?|Real Madrid~Real Madryt|Atlético Madrid~Atlético Madryt|FC Barcelone~FC Barcelona|Séville FC~Sevilla FC
+Quel club a pour stade historique Anfield ?|Który klub gra na historycznym stadionie Anfield?|Liverpool~Liverpool|Everton~Everton|Newcastle~Newcastle|Tottenham~Tottenham
+Quel gardien français était titulaire lors de la finale du Mondial 2018 ?|Kto był bramkarzem Francji w finale mundialu 2018?|Hugo Lloris~Hugo Lloris|Steve Mandanda~Steve Mandanda|Alphonse Areola~Alphonse Areola|Fabien Barthez~Fabien Barthez
+Quel joueur argentin était surnommé le Pibe de Oro ?|Który argentyński piłkarz był nazywany Pibe de Oro?|Diego Maradona~Diego Maradona|Gabriel Batistuta~Gabriel Batistuta|Lionel Messi~Lionel Messi|Sergio Agüero~Sergio Agüero
+Quel joueur a remporté le Ballon d'Or 1998 ?|Kto zdobył Złotą Piłkę w 1998 roku?|Zinédine Zidane~Zinédine Zidane|Ronaldo~Ronaldo|Rivaldo~Rivaldo|Luis Figo~Luis Figo
+Quel joueur a remporté le Ballon d'Or 2006 après le Mondial ?|Kto zdobył Złotą Piłkę w 2006 roku?|Fabio Cannavaro~Fabio Cannavaro|Gianluigi Buffon~Gianluigi Buffon|Andrea Pirlo~Andrea Pirlo|Francesco Totti~Francesco Totti
+Quel joueur a inscrit trois buts pour la France en finale du Mondial 2022 ?|Który piłkarz strzelił trzy gole dla Francji w finale mundialu 2022?|Kylian Mbappé~Kylian Mbappé|Antoine Griezmann~Antoine Griezmann|Olivier Giroud~Olivier Giroud|Ousmane Dembélé~Ousmane Dembélé
+Dans quelle compétition un club soulève-t-il le trophée surnommé La Coupe aux grandes oreilles ?|W jakich rozgrywkach klub zdobywa puchar zwany Wielkimi Uszami?|Ligue des champions~Liga Mistrzów|Ligue Europa~Liga Europy|Coupe du monde des clubs~Klubowe Mistrzostwa Świata|Supercoupe d'Europe~Superpuchar Europy
+Quelle nation a gagné la Coupe du monde féminine 2023 ?|Który kraj wygrał mundial kobiet w 2023 roku?|Espagne~Hiszpania|Angleterre~Anglia|Suède~Szwecja|Australie~Australia`);
 facts('football','Quelle sélection nationale représente ou représentait % ?','W której reprezentacji gra lub grał %?',`
 Kylian Mbappé|Kylian Mbappé|France|Francja
 Lionel Messi|Lionel Messi|Argentine|Argentyna
@@ -455,6 +460,7 @@ Stromae|Stromae|Stromae|Stromae,Gims,Soprano,Vianney|Stromae,Gims,Soprano,Vianne
 for(const line of visuals.trim().split('\n')){
 const [title,fr,pl,f,p,hf,hp]=line.split('|');
 const opts=f.split(',').map((x,i)=>[x.trim(),p.split(',')[i].trim()]);
-BANK.push({type:'photo',cat:'photo',fr:'Qui ou quoi se cache sur cette photo ?',pl:'Kto lub co kryje się na zdjęciu?',photo:decodeURIComponent(title),hint:[hf,hp],opts:opts,correct:0,historyKey:'photo49|'+title});
+const verified=typeof MYSTERY_PHOTOS!=='undefined'&&MYSTERY_PHOTOS[decodeURIComponent(title)];
+if(verified)BANK.push({type:'photo',cat:'photo',fr:'Qui ou quoi se cache sur cette photo ?',pl:'Kto lub co kryje się na zdjęciu?',photo:'photos/'+verified.file,hint:[hf,hp],opts:opts,correct:0,historyKey:'photo49|'+title});
 }
 }

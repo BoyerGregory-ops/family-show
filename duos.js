@@ -69,17 +69,41 @@ function lastSeat(){
   return r;
  }catch{}
 }
+function forgetSeat(c){
+ try{const r=JSON.parse(localStorage.getItem(lastRoomKey)||'null');if(r&&(!c||r.code===c))localStorage.removeItem(lastRoomKey)}catch{}
+}
 function resumeButton(c){
  const r=lastSeat();
  if(!r||c&&r.code!==c.toUpperCase())return '';
- return '<button class="wide big" onclick="resumeRoom()">↩ '+tr('Reprendre ma partie','Wróć do gry')+'<small style="display:block">'+esc(storedName(r.code))+' · '+r.code+'</small></button>';
+ return '<div id="resume-check" hidden data-code="'+esc(r.code)+'"><button class="wide big" onclick="resumeRoom()">↩ '+tr('Reprendre ma partie','Wróć do gry')+'<small style="display:block">'+esc(storedName(r.code))+' · '+r.code+'</small></button></div>';
 }
-function resumeRoom(){
+async function refreshResume(c){
+ const node=$('resume-check'),r=lastSeat();
+ if(!node||!r||c&&r.code!==String(c).toUpperCase())return;
+ // A stored code is not proof the room still exists; verify the room before offering it.
+ try{
+  const key=await lookupRoom(r.code);
+  if(!node.isConnected)return;
+  if(!key||key!==r.tv){forgetSeat(r.code);node.remove();return}
+  const active=await probeRoom(r.code,key);if(node.isConnected&&active)node.hidden=false;
+ }catch{node.hidden=true}
+}
+function manualCodeChanged(value){
+ const c=String(value).trim().toUpperCase(),u=new URL(location.href);
+ if(u.searchParams.get('join')!==c){u.hash='';u.search='';history.replaceState(null,'',u.pathname);const n=$('resume-check');if(n)n.hidden=true}
+}
+async function resumeRoom(){
  const r=lastSeat();
  if(!r||role)return;
- if(r.tv)history.replaceState(null,'',location.pathname+'?join='+r.code+'#tv='+encodeURIComponent(r.tv));
- joinForm(storedName(r.code),r.code);
- joinStart();
+ status('Vérification de la salle…');
+ try{
+  const key=await lookupRoom(r.code);
+  if(!key||key!==r.tv){forgetSeat(r.code);joinForm(storedName(r.code),'');status('Cette salle est terminée. Saisis le nouveau code.');return}
+  if(!await probeRoom(r.code,key)){joinForm(storedName(r.code),'');status('La TV ne répond plus. Saisis le nouveau code ou demande un nouveau lien.');return}
+  if(role)return;
+  history.replaceState(null,'',location.pathname+'?join='+r.code+'#tv='+encodeURIComponent(key));
+  joinForm(storedName(r.code),r.code);joinStart();
+ }catch{status('Impossible de vérifier la salle. Réessaie ou saisis le nouveau code.')}
 }
 function restoreSeat(pid){
  if(!room.escape&&room.phase==='open'&&room.activeIds&&allowed(pid)&&!room.activeIds.includes(pid))room.activeIds.push(pid);

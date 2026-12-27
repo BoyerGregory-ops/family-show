@@ -1,0 +1,20 @@
+# Family Show 4.9 — stability candidate
+
+This is a candidate, not confirmation of a new production deployment.
+
+## Implemented
+- Room code typed manually no longer inherits the hash key of an unrelated QR invitation.
+- A saved room is only offered after looking up its registry entry and verifying a live, encrypted challenge/response from its TV. Closed rooms are discarded; explicit host close and refresh release the registry, with best-effort pagehide cleanup.
+- QR enlarged to 256 px with a clear quiet zone and manual-code fallback. Dependencies served locally, including QR, NaCl, Supabase SDK and PeerJS, with license files.
+- 11 verified Commons photos (see photo-manifest.js), same-origin JPG files, source/author/license credits on reveal. No question is included unless its image is present in the manifest. The remaining photo candidates were deferred after Wikimedia returned HTTP 429; fetch-photos49.py resumes only missing entries and stops at rate limits.
+- 26 repetitive club-city questions replaced by 32 varied football questions; 74 football questions total. The user specifically rejected "FC Lorient in which city?". 
+- TV layout responsive grid, safe margins, optional French-only / Polish-only / bilingual TV labels.
+- Original presenter styles (TV, cinema, cartoon, trailer, warm), selectable available browser TTS, no actor-voice clones. Emoji sequences stripped from spoken text, not from onscreen nicknames.
+
+## QA recorded 2026-12-27
+- node validate49.cjs: PASS for question bank uniqueness, rotation, route 40, prices, organizer player answer.
+- node test-relay49.cjs: PASS live public Supabase Realtime broadcast on a unique synthetic topic, actual encrypted NaCl envelopes and real join/state/answer/reconnect code, isolated in-memory test registry (no real rooms/credentials manipulated).
+- FS49_LOAD=18 node test-relay49.cjs: PASS, 20 independent guest contexts joined within 3790 ms; question received by all in 412 ms in this run; score, identity, live probe, stale room rejection and closing passed.
+- Inspected contact sheet of all 11 images manually. Build and JS syntax checks passed.
+- Limitations: no visual browser binary in current executor, no physical smartphone/TV/hardware QR scan, no production organizer JWT end-to-end test. Before release, test real browser rendering 720p/1080p and a real organizer-authenticated room with manual code/QR while retaining access control. Do not query or change user passwords or auth user data. Do not expose private musical assets.
+- Earlier alternative HTTP mailbox migration was not applied; do not assume it exists. Realtime transport passed synthetic load QA; only change backend if justified by further failures.
