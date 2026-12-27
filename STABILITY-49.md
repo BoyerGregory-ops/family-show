@@ -27,3 +27,9 @@ This is a candidate, not confirmation of a new production deployment.
 - Fixed the duel gate: individual matches never draw duel rounds, and the standalone duel mode is hidden when individual is selected. Switching from team duel to individual resets the selection to Grand show. A duel only draws two online players from different valid teams; if fewer than two teams remain online, the round becomes a normal QCM. Demo is individual.
 - Regression tests: 100 mixed solo questions and explicit duel request never produce duel, mixed and dedicated team modes produce duels, 60 pairings always from distinct teams (6 players, 3 teams), fallback QCM when only one team online. All prior quiz/rotation and organizer-player assertions pass.
 - Asset revision/cache v492, visible label 4.9 · R2.
+
+## 4.9 R3 (2026-12-27)
+- Organizers have an explicit sign-up control using the existing email/password provider; the room registry continues to require the server-side allowlist, and the private music catalogue and storage policies remain owner-only. Authentication is independent from catalogue availability.
+- QR canvas uses integral module pixels and a five-module quiet zone; preserves the complete HTTPS join URL and pinned TV key. Optional large-screen QR dialog with manual code fallback. The dialog is outside the lobby DOM so incoming joins do not replace it.
+- QR verification: test-qr49.cjs rendered nine full URLs at three sizes; libzbar decoded all nine original images and all nine reduced/blurred variants. Actual smartphone cameras still need confirmation. Existing question and solo/team regressions passed.
+- Supabase email signup is enabled and confirmation required; successful email delivery for a new non-owner account was not tested. No SMTP settings/policies weakened. Asset revision v493.
