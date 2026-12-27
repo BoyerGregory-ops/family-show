@@ -23,3 +23,25 @@ const host=vm.runInContext(`
 (()=>{role='host';seat='local-host';playerId=seat;local=false;players=new Map([[seat,{name:'Greg',online:true,lastSeen:Infinity,score:0}],[ 'guest',{name:'Invité',online:true,lastSeen:Date.now(),score:0}]]);current=buildDeck('football',1,false)[0];room={phase:'open',round:1,total:10,deadline:Date.now()+10000,openedAt:Date.now(),duel:[],activeIds:[seat,'guest'],correctOrder:[],winner:null};view=stateFor(seat);chosen=null;renderHost=()=>{};winnerSpotSync=()=>{};answer(current.correct);return {answered:players.get(seat).answered,correctCount:players.get(seat).correctCount,gain:players.get(seat).gain,guest:!!players.get('guest').answered};})()
 `,c);
 console.log('Organisateur-joueur:',host);assert(host.answered&&host.correctCount===1&&host.gain>0&&!host.guest);
+const duelQA=vm.runInContext(`
+(()=>{
+ playedKeys.clear();room={phase:'lobby',round:0,teamCount:0,duel:[]};
+ players=new Map(Array.from({length:6},(_,i)=>['p'+i,{name:'Joueur '+i,online:true,score:0,team:null}]));
+ const soloNoDuels=!duelsAllowed()&&chooseDuel().length===0&&buildDeck('mix',100,duelsAllowed()).every(q=>q.type!=='duel')&&buildDeck('duel',20,duelsAllowed()).length===0;
+ assignTeams(3,true);
+ const teamDeck=buildDeck('mix',100,duelsAllowed());
+ const teamModes=duelsAllowed()&&teamDeck.some(q=>q.type==='duel')&&buildDeck('duel',20,duelsAllowed()).every(q=>q.type==='duel')&&buildDeck('duel',20,duelsAllowed()).length===20;
+ const pairs=[];
+ for(let i=0;i<60;i++){let p=chooseDuel();pairs.push(p.length===2&&players.get(p[0]).team!==players.get(p[1]).team);}
+ const balanced=[...players.keys()].map(id=>duelHistory.get(id)||0);
+ for(const p of players.values())p.online=p.team===0;
+ const unavailable=!duelsAllowed()&&chooseDuel().length===0;
+ current={...buildDeck('duel',1,true)[0]};startCountdown=()=>{};resetRound();
+ const fallback=current.type==='quiz'&&room.duel.length===0;
+ assignTeams(0);
+ return {soloNoDuels,teamModes,opposing:pairs.every(Boolean),balanced,unavailable,fallback};
+})()
+`,c);
+console.log('Duels:',duelQA);
+assert(duelQA.soloNoDuels&&duelQA.teamModes&&duelQA.opposing&&duelQA.unavailable&&duelQA.fallback);
+console.log('PASS : duels uniquement en équipes, adversaires d’équipes différentes, repli QCM.');

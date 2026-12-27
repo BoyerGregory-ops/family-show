@@ -22,3 +22,8 @@ This is a candidate, not confirmation of a new production deployment.
 - Additional automated quality check: qa-question-leaks.cjs (French and Polish exact answer text in QCM prompts). Replaced Omar Sy self-answer, Vianney full-name prompt, and Polish title leaks for Mérida and Kevin. PASS, no exact answer-in-question remaining in regular QCM. Football source checks include https://www.fff.fr/473-palmares-de-la-coupe-de-france.html, https://ligue1.com/fr/articles/l1_article_289-, https://www.uefa.com/uefachampionsleague/news/0275-1541637ad1db-88aeeefefefd-1000--all-time-european-cup-honours-board/.
 
 - Final compatibility: AbortController rather than AbortSignal.timeout, load-event image fallback for older browsers, service-worker precaches verified photos; emoji-only player names read as "Un joueur". Registry public permission checks verified guest lookup, no anonymous host creation or private room-table listing.
+
+## 4.9 R2 (2026-12-27)
+- Fixed the duel gate: individual matches never draw duel rounds, and the standalone duel mode is hidden when individual is selected. Switching from team duel to individual resets the selection to Grand show. A duel only draws two online players from different valid teams; if fewer than two teams remain online, the round becomes a normal QCM. Demo is individual.
+- Regression tests: 100 mixed solo questions and explicit duel request never produce duel, mixed and dedicated team modes produce duels, 60 pairings always from distinct teams (6 players, 3 teams), fallback QCM when only one team online. All prior quiz/rotation and organizer-player assertions pass.
+- Asset revision/cache v492, visible label 4.9 · R2.

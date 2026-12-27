@@ -77,7 +77,7 @@ buildDeck=function(mode,n,canDuel){
  if(isLibraryMode(mode))return rotation(customTracks).slice(0,n).map(prepared);
  const quizzes=BANK.filter(q=>q.type==='quiz'&&q.cat!=='price');
  const duel=q=>({...q,type:'duel',cat:'duel',historyKey:questionKey(q)});
- if(mode==='duel')return rotation(quizzes).slice(0,n).map(duel).map(prepared);
+ if(mode==='duel')return canDuel?rotation(quizzes).slice(0,n).map(duel).map(prepared):[];
  if(mode!=='mix')return priceRounds(rotation(BANK.filter(q=>q.cat===mode)).slice(0,n).map(prepared));
  const source=[...quizzes,...BANK.filter(q=>['tf','estimate','photo','price'].includes(q.cat)),...customTracks];
  const rank=new Map([...playedKeys].map((k,i)=>[k,i]));
