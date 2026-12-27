@@ -47,3 +47,7 @@ This is a candidate, not confirmation of a new production deployment.
 ## R6 — Partie intelligente
 
 Profil facultatif et éphémère : tranche d’âge, niveau déclaré, trois thèmes favoris au maximum. Équipes équilibrées proposées, choix manuel conservé. Recommandations de thèmes et difficulté ajustables ; affinage après une partie lorsque les résultats sont suffisants. Profils chiffrés en transit vers l’organisateur, non ajoutés aux résultats ni au stockage local ; effacement lors de la fermeture.
+
+## 5.0 — Habillage audiovisuel
+
+Trois ambiances (Classique, Grand spectacle, Élégance), mode fixe, choix de jingle. Trois fonds MP4 abstraits originaux et un jingle instrumental original généré pour Family Show, moins de 600 Ko au total. Les vidéos ne sont préchargées que par l'organisateur et jamais attendues par la logique du jeu ; repli CSS si média indisponible, économie de données ou mouvements réduits. Générique et équipes sur les 5 secondes existantes, transitions sur les 3 secondes existantes, célébration de finale et effets de correction sans changement de barème ni de chronomètre. L'aperçu des ambiances est accessible depuis l'accueil.

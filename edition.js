@@ -17,6 +17,7 @@ async function openHost(mobile){
 const oldHost=renderHost;
 renderHost=function(){
  if(seat&&room&&!room.escape&&['open','reveal'].includes(room.phase)){
+  motionLeaveCountdown();
   document.body.classList.remove('show-mode');
   playerId=seat;const previousRound=view?.round;view=stateFor(seat);chosen=view.answered?view.last:null;
   if(previousRound!==view.round){estimateDraft='';estimateRound=view.round;}
@@ -147,3 +148,7 @@ function photo(q){
  const author=esc(m.author.replace(/\s+/g,' ')),credit=reveal?'<small class="photo-credit"><a target="_blank" rel="noopener noreferrer" href="'+esc(m.source)+'">'+author+' · '+esc(m.license)+'</a>'+(m.licenseUrl?' · <a target="_blank" rel="noopener noreferrer" href="'+esc(m.licenseUrl)+'">Licence</a>':'')+' · image redimensionnée</small>':'';
  return '<div class="mystery"><img class="photo" style="'+((role==='host'?room?.phase:view?.phase)==='reading'?'filter:blur(16px)':'')+'" alt="Photo mystère" src="'+esc(q.photo)+'" onerror="this.hidden=true;this.nextElementSibling.hidden=false"><div class="notice" hidden>Photo non chargée sur cet appareil. Regarde la TV.</div>'+credit+'</div>';
 }
+
+// Player result animation: one per round, no video downloads on guest devices.
+const renderPlayerWithoutMotion=renderPlayer;
+renderPlayer=function(){if(view)document.body.setAttribute?.('data-motion',motionAllowed(motionPolicy(view))?motionPolicy(view):'off');renderPlayerWithoutMotion();motionFeedback(view,false)};

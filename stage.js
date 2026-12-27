@@ -71,6 +71,7 @@ function stepTo(i,restoring=false){
  $('forward').textContent=['Valider les joueurs →','Valider les équipes →','Valider le jeu →'][i]||'';
  $('forward').disabled=i===1&&!teamReady()||i===2&&($('mode').value==='custom'?!!customReady():!!difficultyStatus($('mode').value));
  if(i===3){
+  motionPrime();
   const describe=id=>esc($(id).selectedOptions[0]?.textContent);
   const scope=$('mode').value==='escape'?describe('mission-id')+' · '+describe('mission-minutes'):describe('mode')+' · '+describe('length')+' questions · '+describe('speed')+(difficultyMode($('mode').value)?' · '+difficultyLabels[selectedDifficulty]:'')+($('mode').value==='custom'?'<div class="recap-themes">'+esc(customSummary())+'</div>':'');
   $('recap').innerHTML='<strong>'+scope+'</strong><br>'+[...players.values()].filter(p=>p.online).length+' joueur(s) · '+(room.teamCount?room.teamCount+' équipes':'Individuel');

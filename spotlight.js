@@ -15,7 +15,7 @@ function winnerSpotSound(){
  try{[523.25,659.25,783.99].forEach((f,i)=>{const o=audio.createOscillator(),v=audio.createGain(),t=audio.currentTime+i*.065;o.type='sine';o.frequency.value=f;o.connect(v);v.connect(audio.destination);v.gain.setValueAtTime(.001,t);v.gain.linearRampToValueAtTime(.055,t+.015);v.gain.exponentialRampToValueAtTime(.001,t+.16);o.start(t);o.stop(t+.17)})}catch{}
 }
 function winnerSpotSync(){
- if(role!=='host'||!room||document.body.classList.contains('player')){winnerSpotReset();return;}
+ if(role!=='host'||!room||!motionAllowed(motionPolicy(room))||document.body.classList.contains('player')){winnerSpotReset();return;}
  const data=winnerSpotData(room,current,players.get(room.winner));
  if(!data){winnerSpotReset();return;}
  const roundKey=room.round+':'+room.winner, key=roundKey+':'+room.phase;
